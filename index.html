@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ASQUAJUF | Ponto de Cultura de Floriano, Piauí</title>
+<meta name="description" content="Associação das Quadrilhas Juninas e Grupos Folclóricos de Floriano, Piauí. Ponto de Cultura desde 2009.">
+<meta name="theme-color" content="#d6ebf4">
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/outfit-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="intro rascunho">
+
+<header class="topo">
+  <a class="topo-logo" href="#inicio" aria-label="ASQUAJUF, início"><img src="img/asquajuf-azul.png" alt="ASQUAJUF"></a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" class="menu" aria-label="Seções">
+    <a href="#quem-somos">Quem somos</a>
+    <a href="#memoria">Memória</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#transparencia">Transparência</a>
+    <a href="#apoio">Apoio</a>
+    <a href="#contato" class="destaque">Contato</a>
+  </nav>
+</header>
+
+<main>
+<section class="abertura" id="inicio">
+  <div class="ceu" aria-hidden="true"><span class="nuvem n1"></span><span class="nuvem n2"></span><span class="nuvem n3"></span></div>
+
+  <!-- blocos de cor: tocar num bloco gira e troca a cor. x/y/t = posição e tamanho; m* = celular -->
+  <div class="blocos" aria-hidden="true">
+    <div class="bloco" style="--n:0;--x:1%;--y:15%;--t:26;--r:-9deg;--d:18;--c:#F28B30;--ex:-70;--ey:-30;--mx:-12%;--my:2%;--mt:25"><i></i></div>
+    <div class="bloco" style="--n:1;--x:7%;--y:40%;--t:20;--r:8deg;--d:30;--c:#C8532B;--ex:-60;--ey:30;--mx:86%;--my:74%;--mt:21"><i></i></div>
+    <div class="bloco so-desk" data-forma="quarto" style="--n:2;--x:-3%;--y:68%;--t:19;--r:0deg;--d:12;--c:#0069A3;--ex:-60;--ey:60"><i></i></div>
+    <div class="bloco so-desk" data-forma="triangulo" style="--n:3;--x:19%;--y:76%;--t:11;--r:-12deg;--d:40;--c:#F2B632;--ex:-20;--ey:80"><i></i></div>
+    <div class="bloco" style="--n:4;--x:80%;--y:10%;--t:23;--r:9deg;--d:22;--c:#F2B632;--ex:70;--ey:-30;--mx:52%;--my:1%;--mt:25"><i></i></div>
+    <div class="bloco so-desk" style="--n:5;--x:88%;--y:36%;--t:16;--r:-7deg;--d:34;--c:#0069A3;--ex:70;--ey:20"><i></i></div>
+    <div class="bloco selo" data-forma="selo" style="--n:6;--x:76%;--y:60%;--t:15;--r:12deg;--d:26;--c:#2E7D4F;--ex:60;--ey:60;--mx:-5%;--my:84%;--mt:17"><i></i></div>
+    <div class="bloco so-desk" data-forma="circulo" style="--n:7;--x:91%;--y:77%;--t:9;--r:0deg;--d:44;--c:#F28B30;--ex:60;--ey:80"><i></i></div>
+  </div>
+
+  <canvas id="confete" aria-hidden="true"></canvas>
+
+  <div class="conteudo">
+    <p class="selo-txt">Floriano <i></i> Piauí <i></i> desde 2009</p>
+
+    <h1 class="logo-wrap">
+      <img class="logo" src="img/asquajuf-azul.png" alt="ASQUAJUF, Ponto de Cultura. Associação das Quadrilhas Juninas e Grupos Folclóricos" width="1400" height="425">
+    </h1>
+
+    <p class="frase">
+      <span>Tem história que a gente dança.</span>
+      <span>Tem memória que a gente nunca pode deixar morrer.</span>
+    </p>
+
+    <ul class="numeros">
+      <li><b id="anos">17</b> anos de história</li>
+      <li><b>Ponto de Cultura</b> certificado</li>
+      <li><b>Utilidade Pública</b> municipal e estadual</li>
+    </ul>
+
+    <a class="evento" href="#projetos" id="evento" data-data="2026-12-15T19:00:00-03:00">
+      <span class="evento-data"><b>15</b>dez</span>
+      <span class="evento-txt">
+        <small>Lançamento</small>
+        <strong>Estação Criativa</strong>
+        <em>Espaço Cultura Christino Castro · 19h</em>
+      </span>
+      <span class="evento-falta" id="falta"></span>
+    </a>
+
+    <div class="acoes">
+      <a class="btn primario" href="#quem-somos">Conheça nossa história</a>
+      <a class="btn" href="https://wa.me/5589994136326?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20ASQUAJUF." target="_blank" rel="noopener">Fale com a gente</a>
+    </div>
+
+    <p class="dica" aria-hidden="true">Toque nos blocos e no fundo</p>
+  </div>
+
+  <div class="faixa" aria-hidden="true"></div>
+  <button class="pular" type="button">Pular abertura</button>
+</section>
+
+<section class="sec" id="quem-somos">
+  <div class="wrap">
+    <header class="sec-cab reveal">
+      <p class="eyebrow">Quem somos</p>
+      <h2>Quem somos, como fomos construídos e pelo que lutamos</h2>
+      <nav class="atalhos" aria-label="Partes desta seção">
+        <a href="#quem" style="--c:#F28B30"><b>1</b>Quem somos</a>
+        <a href="#construidos" style="--c:#0069A3"><b>2</b>Como fomos construídos</a>
+        <a href="#lutamos" style="--c:#C8532B"><b>3</b>Pelo que lutamos</a>
+      </nav>
+    </header>
+  </div>
+
+  <!-- 1. QUEM SOMOS -->
+  <div class="parte p1" id="quem">
+    <div class="wrap">
+      <div class="parte-topo reveal"><span class="parte-num" style="--c:#F28B30">1</span><h3>Quem somos</h3></div>
+      <p class="lead reveal">A ASQUAJUF é uma associação cultural sem fins lucrativos que reúne quadrilhas juninas e atua junto a grupos folclóricos, mestres, brincantes e profissionais da cultura popular de Floriano.</p>
+
+      <p class="mini-titulo reveal">Como Ponto de Cultura, nós:</p>
+      <ul class="faz">
+        <li class="reveal" style="--c:#F28B30"><i data-forma="quadrado"></i><b>Formação</b><span>Promovemos formação pra quem faz cultura popular.</span></li>
+        <li class="reveal" style="--c:#0069A3"><i data-forma="circulo"></i><b>Festivais e apresentações</b><span>Participamos da realização de festivais e apresentações.</span></li>
+        <li class="reveal" style="--c:#C8532B"><i data-forma="triangulo"></i><b>Produção cultural</b><span>Trabalhamos na produção cultural dos grupos.</span></li>
+        <li class="reveal" style="--c:#2E7D4F"><i data-forma="quarto"></i><b>Registro da memória</b><span>Registramos as histórias de quem mantém vivas as tradições da cidade.</span></li>
+      </ul>
+
+      <div class="mvv reveal" id="mvv" style="--c:#F28B30;--tc:#06223b">
+        <div class="mvv-abas" role="tablist" aria-label="Missão, visão e valores">
+          <button role="tab" aria-selected="true" data-k="missao" data-c="#F28B30" data-tc="#06223b">Missão</button>
+          <button role="tab" aria-selected="false" data-k="visao" data-c="#0069A3" data-tc="#FFF6E6">Visão</button>
+          <button role="tab" aria-selected="false" data-k="valores" data-c="#2E7D4F" data-tc="#FFF6E6">Valores</button>
+        </div>
+        <div class="mvv-painel" role="tabpanel" data-p="missao"><p>Fortalecer os grupos culturais de Floriano, preservar a memória das comunidades e ampliar as oportunidades de formação, trabalho e circulação para quem faz cultura popular.</p></div>
+        <div class="mvv-painel" role="tabpanel" data-p="visao" hidden><p>Que Floriano seja reconhecida pela força da sua cultura popular e pelas condições que oferece para seus grupos criarem, trabalharem e se apresentarem durante todo o ano.</p></div>
+        <div class="mvv-painel" role="tabpanel" data-p="valores" hidden>
+          <ul class="valores">
+            <li>Respeito aos saberes populares</li><li>Trabalho coletivo</li><li>Diversidade</li>
+            <li>Acesso à cultura</li><li>Valorização dos profissionais</li><li>Transparência na gestão</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. COMO FOMOS CONSTRUÍDOS -->
+  <div class="parte p2" id="construidos">
+    <div class="wrap">
+      <div class="parte-topo reveal"><span class="parte-num" style="--c:#0069A3;color:#FFF6E6">2</span><h3>Como fomos construídos</h3></div>
+      <p class="lead reveal">Tudo começou em abril de 2009, em Floriano, no interior do Piauí, com uma ideia simples: reunir as quadrilhas juninas e os grupos folclóricos numa associação, pra conversar, apresentar suas demandas e buscar, juntos, melhores condições pra manter suas atividades.</p>
+
+      <div class="pessoas">
+        <div class="pessoa reveal" style="--c:#F2B632"><span class="avatar" data-foto="">MG<small class="foto-vaga">foto em breve</small></span><div><small>Fundadora</small><strong>Maria das Graças Santos</strong></div></div>
+        <div class="pessoa reveal" style="--c:#F28B30"><span class="avatar" data-foto="">AN<small class="foto-vaga">foto em breve</small></span><div><small>Presidente atual</small><strong>Anizia do Nascimento Carvalho</strong></div></div>
+      </div>
+
+      <p class="mini-titulo reveal">Conquistas em números</p>
+      <ul class="conq">
+        <li class="reveal" style="--c:#F28B30;--tx:#06223b"><i data-forma="quadrado"></i><b class="cont" data-n="17" id="anosConq">0</b><strong>anos de história</strong><span>desde abril de 2009</span></li>
+        <li class="reveal" style="--c:#0069A3;--tx:#FFF6E6"><i data-forma="circulo"></i><b class="cont" data-n="2">0</b><strong>títulos de Utilidade Pública</strong><span>municipal (2017) e estadual (2025)</span></li>
+        <li class="reveal" style="--c:#C8532B;--tx:#FFF6E6"><i data-forma="triangulo"></i><b class="cont" data-n="2">0</b><strong>reconhecimentos como Ponto de Cultura</strong><span>Ministério da Cultura e Secult-PI</span></li>
+        <li class="reveal" style="--c:#2E7D4F;--tx:#FFF6E6"><i data-forma="quarto"></i><b class="cont" data-n="1" data-suf="º">0</b><strong>Patrimônio Vivo de Floriano</strong><span>Mestre Ademazinho, em 2025</span></li>
+      </ul>
+
+      <p class="mini-titulo reveal">Nossa história no tempo <em>(arraste pro lado)</em></p>
+    </div>
+    <div class="trilho-wrap">
+      <div class="trilho" id="trilho" tabindex="0" aria-label="Linha do tempo da ASQUAJUF"></div>
+    </div>
+    <div class="wrap">
+      <div class="trilho-ctl">
+        <button type="button" class="seta" id="ant" aria-label="Anterior">←</button>
+        <div class="prog"><i id="prog"></i></div>
+        <button type="button" class="seta" id="prox" aria-label="Próximo">→</button>
+      </div>
+
+      <p class="mini-titulo reveal">Em cada etapa, ao lado dos grupos</p>
+      <ol class="passos">
+        <li class="reveal" style="--c:#F28B30"><b>1</b><strong>Elaborar projetos culturais</strong></li>
+        <li class="reveal" style="--c:#F2B632"><b>2</b><strong>Realizar os festivais</strong></li>
+        <li class="reveal" style="--c:#0069A3;--tx:#FFF6E6"><b>3</b><strong>Prestar contas</strong></li>
+      </ol>
+      <p class="nota reveal">Esse apoio é construído junto com cada grupo, de acordo com suas necessidades e com as atividades que ele pretende realizar.</p>
+    </div>
+  </div>
+
+  <!-- 3. PELO QUE LUTAMOS -->
+  <div class="parte p3" id="lutamos">
+    <div class="wrap">
+      <div class="parte-topo reveal"><span class="parte-num" style="--c:#C8532B;color:#FFF6E6">3</span><h3>Pelo que lutamos</h3></div>
+
+      <div class="grande reveal">
+        <p>Uma das nossas lutas é fazer com que os grupos tenham condições de</p>
+        <strong>trabalhar o ano inteiro.</strong>
+        <p>Isso passa por ter lugar pra ensaiar, conseguir recursos, aprender a escrever projetos e encontrar oportunidades pra mostrar o que produzem.</p>
+      </div>
+
+      <div class="ano reveal" id="ano">
+        <div class="meses" id="meses" aria-hidden="true"></div>
+        <p class="ano-leg" id="anoLeg" aria-live="polite">Quase todo mundo enxerga o São João.</p>
+        <button type="button" class="btn-ano" id="btnAno" aria-pressed="false">Acender o ano inteiro</button>
+      </div>
+
+      <ul class="lutas">
+        <li class="reveal" style="--c:#F28B30;--tx:#06223b"><span class="l-num">1</span><i data-forma="quadrado"></i><strong>Espaços adequados</strong><span>pra ensaios e apresentações.</span></li>
+        <li class="reveal" style="--c:#F2B632;--tx:#06223b"><span class="l-num">2</span><i data-forma="triangulo"></i><strong>Editais e recursos</strong><span>acesso a editais e a recursos pra realizar o trabalho.</span></li>
+        <li class="reveal" style="--c:#0069A3;--tx:#FFF6E6"><span class="l-num">3</span><i data-forma="circulo"></i><strong>Remuneração e reconhecimento</strong><span>do trabalho cultural.</span></li>
+        <li class="reveal" style="--c:#C8532B;--tx:#FFF6E6"><span class="l-num">4</span><i data-forma="quarto"></i><strong>Voz nas decisões</strong><span>participação dos grupos nas decisões sobre as políticas de cultura.</span></li>
+        <li class="reveal" style="--c:#2E7D4F;--tx:#FFF6E6"><span class="l-num">5</span><i data-forma="quadrado"></i><strong>Mestres e juventude</strong><span>oportunidades pra crianças e jovens aprenderem com mestres e brincantes.</span></li>
+        <li class="reveal" style="--c:#4FB0E8;--tx:#06223b"><span class="l-num">6</span><i data-forma="circulo"></i><strong>Autonomia dos grupos</strong><span>pra elaborar projetos, organizar suas atividades e dar continuidade ao próprio trabalho.</span></li>
+      </ul>
+
+      <div class="fecho reveal">
+        <p>Quer fazer parte dessa luta?</p>
+        <a class="btn primario claro" href="https://wa.me/5589994136326?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20ASQUAJUF." target="_blank" rel="noopener">Fale com a gente</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJETOS E AGENDA ===== -->
+<section class="sec projetos" id="projetos">
+  <div class="wrap">
+    <header class="sec-cab reveal">
+      <p class="eyebrow">Projetos e agenda</p>
+      <h2>O que a gente está fazendo</h2>
+      <p class="sub">Um evento chegando e projetos que andam o ano inteiro.</p>
+    </header>
+
+    <article class="destaque reveal" id="destaque" data-data="2026-12-15T19:00:00-03:00">
+      <div class="dest-data" aria-hidden="true"><b>15</b><span>dez</span><i>2026</i></div>
+      <div class="dest-corpo">
+        <p class="selo-prox">Próximo evento</p>
+        <h3>Lançamento da Estação Criativa</h3>
+        <ul class="dest-info">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>15 de dezembro, às 19h</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" fill="currentColor"/></svg>Espaço Cultura Christino Castro</li>
+        </ul>
+        <p class="dest-falta" id="destFalta" aria-live="polite"></p>
+        <div class="dest-acoes">
+          <a class="btn primario claro" id="agendar" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Lan%C3%A7amento%20da%20Esta%C3%A7%C3%A3o%20Criativa%20-%20ASQUAJUF&amp;dates=20261215T220000Z/20261216T000000Z&amp;location=Espa%C3%A7o%20Cultura%20Christino%20Castro%2C%20Floriano%20-%20PI">Salvar na agenda</a>
+          <a class="btn claro" target="_blank" rel="noopener" href="https://wa.me/5589994136326?text=Vou%20no%20lan%C3%A7amento%20da%20Esta%C3%A7%C3%A3o%20Criativa%20dia%2015%20de%20dezembro!%20Vim%20pelo%20site%20da%20ASQUAJUF.">Vou! Avisar no WhatsApp</a>
+        </div>
+        <p class="dest-apoio">Com patrocínio do Instituto Equatorial e do Grupo Equatorial. Realização com recursos da PNAB, Cultura Viva e Secult-PI.</p>
+      </div>
+    </article>
+
+    <h3 class="proj-titulo reveal">Projetos que andam o ano inteiro</h3>
+    <p class="proj-dica reveal">Toque no card pra virar.</p>
+
+    <ul class="cartas">
+      <li class="reveal">
+        <button type="button" class="carta" style="--c:#F28B30;--tx:#06223b" aria-pressed="false">
+          <span class="face frente"><small>Projeto</small><b>Memórias do São João</b><i aria-hidden="true">↻</i></span>
+          <span class="face verso"><small>Memórias do São João</small><em>Espaço aberto</em><span>Aqui entra a história do projeto, quando acontece e quem participa.</span></span>
+        </button>
+      </li>
+      <li class="reveal">
+        <button type="button" class="carta" style="--c:#2E7D4F" aria-pressed="false">
+          <span class="face frente"><small>Projeto</small><b>Fé na Festa Junina Babaçu</b><i aria-hidden="true">↻</i></span>
+          <span class="face verso"><small>Fé na Festa Junina Babaçu</small><em>Espaço aberto</em><span>Aqui entra a história do projeto, quando acontece e quem participa.</span></span>
+        </button>
+      </li>
+      <li class="reveal">
+        <button type="button" class="carta" style="--c:#C8532B" aria-pressed="false">
+          <span class="face frente"><small>Projeto</small><b>Morte do Boi Brilho dos Astros</b><i aria-hidden="true">↻</i></span>
+          <span class="face verso"><small>Morte do Boi Brilho dos Astros</small><em>Espaço aberto</em><span>Aqui entra a história do projeto, quando acontece e quem participa.</span></span>
+        </button>
+      </li>
+      <li class="reveal">
+        <a class="carta nova" href="https://wa.me/5589994136326?text=Ol%C3%A1!%20Tenho%20uma%20ideia%20de%20projeto%20com%20a%20ASQUAJUF.%20Vim%20pelo%20site." target="_blank" rel="noopener">
+          <span class="face frente"><small>E o próximo?</small><b>Tem uma ideia? Vamos conversar</b><i aria-hidden="true">+</i></span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+<!-- ===== FIM PROJETOS E AGENDA ===== -->
+
+<!-- ===== MEMÓRIA ===== -->
+<section class="sec memoria" id="memoria">
+  <div class="wrap">
+    <header class="sec-cab reveal">
+      <p class="eyebrow">Memória</p>
+      <h2>Quem dança, deixa história</h2>
+      <p class="sub">Fotos e vídeos de cada fase da ASQUAJUF.</p>
+    </header>
+    <div class="filtros reveal" id="filtroFotos" role="group" aria-label="Filtrar fotos">
+      <button type="button" class="on" data-f="todas">Todas</button>
+      <button type="button" data-f="antiga">Fotos antigas</button>
+      <button type="button" data-f="recente">Fotos recentes</button>
+    </div>
+    <ul class="galeria" id="galeria"></ul>
+    <div class="reconhece reveal">
+      <p><strong>Reconhece alguém nas fotos?</strong> Conta pra gente quem é, onde foi e em que ano.</p>
+      <a class="btn primario" target="_blank" rel="noopener" href="https://wa.me/5589994136326?text=Reconheci%20algu%C3%A9m%20nas%20fotos%20do%20site%20da%20ASQUAJUF!">Contar no WhatsApp</a>
+    </div>
+
+    <h3 class="proj-titulo reveal">Vídeos</h3>
+    <ul class="videos" id="videos"></ul>
+  </div>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <button type="button" class="lb-x" id="lbFechar" aria-label="Fechar">×</button>
+    <button type="button" class="lb-s esq" id="lbAnt" aria-label="Foto anterior">←</button>
+    <figure><img id="lbImg" alt=""><figcaption id="lbLeg"></figcaption></figure>
+    <button type="button" class="lb-s dir" id="lbProx" aria-label="Próxima foto">→</button>
+  </div>
+</section>
+
+<!-- ===== TRANSPARÊNCIA ===== -->
+<section class="sec transp" id="transparencia">
+  <div class="wrap">
+    <header class="sec-cab reveal">
+      <p class="eyebrow">Transparência</p>
+      <h2>Tudo às claras</h2>
+      <p class="sub">Leis, títulos e documentos da associação, pra qualquer pessoa conferir.</p>
+    </header>
+    <div class="doc-prog reveal">
+      <p id="docConta"></p>
+      <div class="prog"><i id="docBarra"></i></div>
+    </div>
+    <div class="filtros reveal" id="filtroDocs" role="group" aria-label="Filtrar documentos">
+      <button type="button" class="on" data-f="todos">Todos</button>
+      <button type="button" data-f="rec">Reconhecimentos</button>
+      <button type="button" data-f="inst">Da associação</button>
+      <button type="button" data-f="cont">Prestação de contas</button>
+    </div>
+    <ul class="docs" id="docs"></ul>
+  </div>
+</section>
+
+<!-- ===== APOIADORES ===== -->
+<section class="sec apoio" id="apoio">
+  <div class="wrap">
+    <header class="sec-cab reveal">
+      <p class="eyebrow">Apoio</p>
+      <h2>Quem faz junto com a gente</h2>
+      <p class="sub">Empresas e programas que ajudam a cultura de Floriano a acontecer.</p>
+    </header>
+    <ul class="apoiadores" id="apoiadores"></ul>
+    <div class="quer-apoiar reveal">
+      <h3>Quer apoiar a ASQUAJUF?</h3>
+      <p>Seja com recurso, estrutura ou parceria, fale com a gente.</p>
+      <a class="btn primario claro" target="_blank" rel="noopener" href="https://wa.me/5589994136326?text=Ol%C3%A1!%20Quero%20apoiar%20a%20ASQUAJUF.%20Vim%20pelo%20site.">Quero apoiar</a>
+    </div>
+  </div>
+</section>
+<!-- ===== FIM MEMÓRIA / TRANSPARÊNCIA / APOIO ===== -->
+
+<!-- ===== BRINCADEIRAS (opcional) =====
+     Pra tirar: apague este bloco até "FIM BRINCADEIRAS", o trecho igual no style.css e no app.js. O resto do site não depende dele. -->
+<section class="sec brinque" id="brinque">
+  <div class="wrap">
+    <header class="sec-cab reveal">
+      <p class="eyebrow">Brinque com a gente</p>
+      <h2>Uma pausa pra se divertir</h2>
+      <p class="sub">Dois joguinhos rápidos, só de brincadeira.</p>
+    </header>
+
+    <div class="brinque-grid">
+      <!-- JOGO: Ensaio do marcador -->
+      <article class="jogo reveal" id="jogo" aria-labelledby="jogoT">
+        <div class="tela" data-t="inicio">
+          <p class="tag">Jogo</p>
+          <h3 id="jogoT">Ensaio do marcador</h3>
+          <p>O marcador grita e você aperta o botão certo, rapidinho. Mas se ele gritar <b>"Olha a cobra!"</b> ou <b>"Olha a chuva!"</b>, só vale uma resposta: <b>"É mentira!"</b></p>
+          <button type="button" class="btn primario claro" data-a="comecar">Bora ensaiar</button>
+        </div>
+        <div class="tela" data-t="jogo" hidden>
+          <div class="jogo-topo"><span id="jRod">Rodada 1 de 10</span><span id="jPts">0 acertos</span></div>
+          <div class="barra" aria-hidden="true"><i id="jBarra"></i></div>
+          <div class="marcador">
+            <svg class="mega" viewBox="0 0 72 72" aria-hidden="true"><path d="M12 28h14l26-14v44L26 44H12z" fill="#F2B632"/><rect x="8" y="26" width="10" height="20" rx="3" fill="#F28B30"/><path d="M58 24q8 12 0 24" stroke="#FFF6E6" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M63 16q14 20 0 40" stroke="#FFF6E6" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/></svg>
+            <p class="fala" id="fala" aria-live="assertive">Prepara!</p>
+          </div>
+          <div class="respostas">
+            <button type="button" data-r="anarrie" style="--c:#F28B30">Anarriê</button>
+            <button type="button" data-r="balance" style="--c:#F2B632">Balancê</button>
+            <button type="button" data-r="caminho" style="--c:#4FB0E8">Caminho da roça</button>
+            <button type="button" data-r="mentira" style="--c:#C8532B;color:#FFF6E6">É mentira!</button>
+          </div>
+          <p class="fb" id="jFb" aria-live="polite"></p>
+        </div>
+        <div class="tela" data-t="fim" hidden>
+          <p class="tag" id="jPlacar">8 de 10</p>
+          <h3 id="jTitulo"></h3>
+          <p id="jTexto"></p>
+          <p class="fato" id="jFato"></p>
+          <div class="acoes-j">
+            <button type="button" class="btn primario claro" data-a="comecar">Jogar de novo</button>
+            <a class="btn" id="jZap" href="#" target="_blank" rel="noopener">Mandar pro zap</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- QUIZ: Qual é o seu papel na quadrilha? -->
+      <article class="quiz reveal" id="quiz" aria-labelledby="quizT">
+        <div class="tela" data-t="inicio">
+          <p class="tag">Quiz</p>
+          <h3 id="quizT">Qual é o seu papel na quadrilha?</h3>
+          <p>Cinco perguntas rápidas e a gente descobre se você é o marcador, a noiva, o noivo, o padre ou o delegado.</p>
+          <button type="button" class="btn primario" data-a="comecar">Descobrir meu papel</button>
+        </div>
+        <div class="tela" data-t="pergunta" hidden>
+          <div class="pontos" id="qPontos" aria-hidden="true"></div>
+          <h3 id="qPergunta"></h3>
+          <div class="opcoes" id="qOpcoes"></div>
+        </div>
+        <div class="tela" data-t="resultado" hidden>
+          <p class="tag">Seu papel é</p>
+          <div class="papel"><i data-forma="quadrado" id="qForma"></i><h3 id="qPapel"></h3></div>
+          <p id="qTexto"></p>
+          <div class="acoes-j">
+            <a class="btn primario" id="qZap" href="#" target="_blank" rel="noopener">Mandar pro zap</a>
+            <button type="button" class="btn" data-a="refazer">Fazer de novo</button>
+          </div>
+          <p class="convite">Quer dançar quadrilha de verdade? <a id="qQuero" href="#" target="_blank" rel="noopener">Chama a gente no WhatsApp</a></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- ===== FIM BRINCADEIRAS ===== -->
+
+<section class="sec contato" id="contato">
+  <div class="wrap">
+    <header class="sec-cab reveal">
+      <p class="eyebrow">Contato</p>
+      <h2>Fale com a gente</h2>
+      <p class="sub">Conta o que você precisa e a gente responde pelo WhatsApp.</p>
+    </header>
+
+    <div class="contato-grid">
+      <form id="form" class="card-form reveal" novalidate>
+        <fieldset>
+          <legend>Sobre o que você quer falar?</legend>
+          <div class="assuntos">
+            <label><input type="radio" name="assunto" value="Quero participar" checked><span>Quero participar</span></label>
+            <label><input type="radio" name="assunto" value="Sou de um grupo ou quadrilha"><span>Sou de um grupo ou quadrilha</span></label>
+            <label><input type="radio" name="assunto" value="Imprensa ou parceria"><span>Imprensa ou parceria</span></label>
+            <label><input type="radio" name="assunto" value="Outro assunto"><span>Outro assunto</span></label>
+          </div>
+        </fieldset>
+        <label class="campo">Seu nome
+          <input name="nome" autocomplete="name" required placeholder="Como você se chama?">
+          <em class="erro" hidden>Escreva seu nome pra gente saber com quem fala.</em>
+        </label>
+        <label class="campo">Seu grupo ou bairro <small>(se quiser)</small>
+          <input name="grupo" placeholder="Ex.: nome da quadrilha ou do bairro">
+        </label>
+        <label class="campo">Sua mensagem <small>(se quiser)</small>
+          <textarea name="msg" rows="3" placeholder="Conta pra gente"></textarea>
+        </label>
+        <button class="btn primario" type="submit">Enviar pelo WhatsApp</button>
+        <p class="form-nota">Ao enviar, o WhatsApp abre com a mensagem pronta. É só apertar enviar.</p>
+      </form>
+
+      <div class="canais-col reveal">
+        <ul class="tiles">
+          <li>
+            <a class="tile" style="--c:#25D366;--tx:#06223b" href="https://wa.me/5589994136326?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20ASQUAJUF." target="_blank" rel="noopener" aria-label="WhatsApp: chamar agora">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.2c-.4.4-.6 1-.4 1.7.8 2.3 2.6 4.1 4.9 4.9.7.2 1.3 0 1.7-.4l.6-.7a.6.6 0 0 0 0-.8l-1.4-1a.6.6 0 0 0-.8.1l-.5.5a3.7 3.7 0 0 1-1.7-1.7l.5-.5a.6.6 0 0 0 .1-.8l-1-1.4a.6.6 0 0 0-.8 0z" fill="currentColor"/></svg>
+              <b>WhatsApp</b><small>Chamar agora</small>
+            </a>
+          </li>
+          <li>
+            <a class="tile insta" href="https://www.instagram.com/asquajuf/" target="_blank" rel="noopener" aria-label="Instagram: @asquajuf">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>
+              <b>Instagram</b><small>@asquajuf</small>
+            </a>
+          </li>
+          <li>
+            <button type="button" class="tile" style="--c:#0069A3" data-info="email" aria-expanded="false" aria-controls="info">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.8 7.4l8.2 6 8.2-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <b>E-mail</b><small>Escrever ou copiar</small>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="tile on" style="--c:#C8532B" data-info="onde" aria-expanded="true" aria-controls="info">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></svg>
+              <b>Onde estamos</b><small>Ver endereço</small>
+            </button>
+          </li>
+        </ul>
+
+        <div class="info" id="info" aria-live="polite">
+          <div data-i="onde">
+            <address>
+              <strong>Rua Frutuoso Pacheco, 541</strong>
+              <span>Centro · Floriano, Piauí</span>
+              <span>CEP 64800-002</span>
+            </address>
+            <div class="como-chegar">
+              <a class="btn primario" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Frutuoso+Pacheco,+541,+Centro,+Floriano,+PI,+64800-002" target="_blank" rel="noopener">Como chegar</a>
+              <a class="btn" href="https://waze.com/ul?q=Rua+Frutuoso+Pacheco,+541,+Centro,+Floriano,+PI,+64800-002&amp;navigate=yes" target="_blank" rel="noopener">Abrir no Waze</a>
+            </div>
+          </div>
+          <div data-i="email" hidden>
+            <address>
+              <strong>associacaodasquadrilhasjuninas<wbr>@gmail.com</strong>
+              <span>Escreva pra gente quando quiser.</span>
+            </address>
+            <div class="como-chegar">
+              <a class="btn primario" href="mailto:associacaodasquadrilhasjuninas@gmail.com">Escrever e-mail</a>
+              <button type="button" class="btn" id="copiar" data-txt="associacaodasquadrilhasjuninas@gmail.com">Copiar e-mail</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="rodape">
+  <div class="wrap">
+    <strong>ASQUAJUF · Ponto de Cultura</strong>
+    <span>Associação das Quadrilhas Juninas e Grupos Folclóricos · desde 2009</span>
+    <span>Rua Frutuoso Pacheco, 541 · Centro · Floriano, Piauí · CEP 64800-002</span>
+  </div>
+</footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,484 @@
+/* Abertura do site da ASQUAJUF, versão "Estação Criativa".
+   Blocos de cor chegam girando, a logo aparece, e o toque solta confete de formas. */
+(function () {
+  'use strict';
+  var body = document.body, root = document.documentElement;
+  root.classList.add('js');
+  var reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var CORES = ['#F28B30', '#F2B632', '#0069A3', '#C8532B', '#2E7D4F', '#FFF6E6'];
+
+  /* ---------- linha do tempo da abertura ---------- */
+  var tempos = [['t1', 250], ['t2', 1700], ['t3', 2800], ['t4', 3500], ['pronto', 4200]];
+  var timers = [];
+  function pronto() { timers.forEach(clearTimeout); body.classList.remove('intro'); ['t1', 't2', 't3', 't4', 'pronto'].forEach(function (c) { body.classList.add(c); }); }
+  if (reduz) pronto();
+  else tempos.forEach(function (t) { timers.push(setTimeout(function () { body.classList.add(t[0]); if (t[0] === 'pronto') body.classList.remove('intro'); }, t[1])); });
+  document.querySelector('.pular').addEventListener('click', pronto);
+
+  /* ---------- parallax: os blocos se mexem com o dedo ou o mouse ---------- */
+  var alvoX = 0, alvoY = 0, x = 0, y = 0;
+  addEventListener('pointermove', function (e) { alvoX = (e.clientX / innerWidth - .5) * 2; alvoY = (e.clientY / innerHeight - .5) * 2; }, { passive: true });
+  if (!reduz) (function loop() { x += (alvoX - x) * .07; y += (alvoY - y) * .07; root.style.setProperty('--px', x.toFixed(3)); root.style.setProperty('--py', y.toFixed(3)); requestAnimationFrame(loop); })();
+
+  /* ---------- tocar num bloco: gira e troca de cor ---------- */
+  document.querySelectorAll('.bloco').forEach(function (b, i) {
+    var giro = 0, cor = 0;
+    b.addEventListener('click', function () {
+      if (!body.classList.contains('pronto')) return;
+      giro += 90; b.style.setProperty('--g', giro);
+      var atual = b.style.getPropertyValue('--c').trim().toLowerCase(), k = CORES.findIndex(function (c) { return c.toLowerCase() === atual; });
+      do { k = (k + 1) % CORES.length; } while (b.dataset.forma === 'selo' && CORES[k] === '#FFF6E6');
+      b.style.setProperty('--c', CORES[k]);
+      var r = b.getBoundingClientRect(), o = document.getElementById('confete').getBoundingClientRect();
+      confete(r.left - o.left + r.width / 2, r.top - o.top + r.height / 2, 14);
+    });
+  });
+
+  /* ---------- confete de formas geométricas ---------- */
+  var cv = document.getElementById('confete'), c = cv.getContext('2d'), W, H, pecas = [], rodando = false;
+  function tamanho() { var d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); }
+  tamanho(); addEventListener('resize', tamanho);
+  function confete(px, py, n) {
+    if (reduz) return;
+    for (var i = 0; i < n; i++) {
+      var a = Math.random() * Math.PI * 2, v = 2 + Math.random() * 5;
+      pecas.push({ x: px, y: py, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2, r: Math.random() * 6, vr: (Math.random() - .5) * .3, t: 6 + Math.random() * 8, f: (Math.random() * 3) | 0, cor: CORES[(Math.random() * 5) | 0], vida: 1 });
+    }
+    if (!rodando) { rodando = true; requestAnimationFrame(quadro); }
+  }
+  function quadro() {
+    c.clearRect(0, 0, W, H);
+    pecas = pecas.filter(function (p) {
+      p.x += p.vx; p.y += p.vy; p.vx *= .985; p.vy = p.vy * .985 + .2; p.r += p.vr; p.vida -= .014;
+      if (p.vida <= 0) return false;
+      c.save(); c.translate(p.x, p.y); c.rotate(p.r); c.globalAlpha = Math.min(1, p.vida * 1.6); c.fillStyle = p.cor; c.beginPath();
+      if (p.f === 0) c.rect(-p.t / 2, -p.t / 2, p.t, p.t);
+      else if (p.f === 1) { c.moveTo(0, -p.t / 2); c.lineTo(p.t / 2, p.t / 2); c.lineTo(-p.t / 2, p.t / 2); c.closePath(); }
+      else c.arc(0, 0, p.t / 2, 0, Math.PI);
+      c.fill(); c.restore(); return true;
+    });
+    if (pecas.length) requestAnimationFrame(quadro); else { rodando = false; c.clearRect(0, 0, W, H); }
+  }
+  // tocar no fundo (fora de links, botões e blocos)
+  document.querySelector('.abertura').addEventListener('pointerdown', function (e) {
+    if (e.target.closest('a,button,.bloco')) return;
+    var r = cv.getBoundingClientRect(); confete(e.clientX - r.left, e.clientY - r.top, 22);
+  });
+  // um confete de boas-vindas quando a logo termina de aparecer
+  if (!reduz) setTimeout(function () { confete(W / 2, H * .3, 36); }, 2900);
+
+  /* ---------- anos e contagem regressiva ---------- */
+  document.getElementById('anos').textContent = new Date().getFullYear() - 2009;
+  var ev = document.getElementById('evento'), falta = document.getElementById('falta');
+  var quando = new Date(ev.dataset.data), hoje = new Date();
+  var d0 = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()), d1 = new Date(quando.getFullYear(), quando.getMonth(), quando.getDate());
+  var dias = Math.round((d1 - d0) / 864e5);
+  if (dias < 0) ev.style.display = 'none';
+  else falta.textContent = dias === 0 ? 'É hoje!' : dias === 1 ? 'Falta 1 dia' : 'Faltam ' + dias + ' dias';
+
+  /* ---------- menu no celular ---------- */
+  var btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
+  btn.addEventListener('click', function () { var a = menu.classList.toggle('aberto'); document.body.classList.toggle('menu-aberto', a); btn.setAttribute('aria-expanded', a); btn.textContent = a ? 'Fechar' : 'Menu'; });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) { menu.classList.remove('aberto'); document.body.classList.remove('menu-aberto'); btn.textContent = 'Menu'; btn.setAttribute('aria-expanded', false); } });
+
+  /* =====================================================
+     SEÇÃO QUEM SOMOS
+     ===================================================== */
+
+  /* --- DADOS DA LINHA DO TEMPO: é só editar esta lista (ou trocar por planilha depois) ---
+     cor: cor do cartão | claro: true se o texto do ano precisa ser claro
+     confirmar: true mostra a etiqueta "a confirmar" enquanto o site está em rascunho
+     vazio: true cria um cartão pontilhado "espaço aberto" pra incluir uma conquista */
+  var LINHA = [
+    { ano: '2009', quando: 'Abril', titulo: 'Nasce a ASQUAJUF', cor: '#F28B30',
+      texto: 'Em Floriano, no interior do Piauí, nasce a ideia de reunir quadrilhas juninas e grupos folclóricos numa associação.' },
+    { ano: '2009', quando: '30 de abril', titulo: 'A associação é formalizada', cor: '#F2B632',
+      texto: 'A ideia ganha forma: a ASQUAJUF é formalizada e passa a reunir os grupos pra conversar, levar suas demandas e buscar melhores condições.' },
+    { ano: 'Com o tempo', quando: '', titulo: 'Mais diálogo', cor: '#0069A3', claro: true,
+      texto: 'A associação amplia o diálogo com os grupos folclóricos e com outros profissionais da cultura.' },
+    { ano: '2017', quando: 'Lei nº 798/2017', titulo: 'Utilidade Pública Municipal', cor: '#2E7D4F', claro: true,
+      texto: 'A ASQUAJUF recebe o título de Utilidade Pública Municipal.' },
+    { ano: '2025', quando: 'Edital Patrimônio Vivo João Herodino', titulo: 'Primeiro Patrimônio Vivo de Floriano', cor: '#C8532B', claro: true,
+      texto: 'O Mestre Ademazinho (Aldemar José Soares) é reconhecido como Patrimônio Vivo do Piauí, o primeiro de Floriano.' },
+    { ano: '2025', quando: 'Lei nº 8.647, de 11 de abril', titulo: 'Utilidade Pública Estadual', cor: '#F28B30',
+      texto: 'A ASQUAJUF é reconhecida como entidade de Utilidade Pública Estadual.' },
+    { ano: '2025', quando: 'Ministério da Cultura · ID 2426783', titulo: 'Ponto de Cultura', cor: '#0069A3', claro: true,
+      texto: 'Reconhecida como Ponto de Cultura pelo Ministério da Cultura.' },
+    { ano: '2025', quando: 'Secult-PI · via edital', titulo: 'Ponto de Cultura do Piauí', cor: '#F2B632',
+      texto: 'Reconhecida também como Ponto de Cultura pela Secretaria de Estado da Cultura do Piauí, por meio de edital.' },
+    { ano: '2026', quando: '15 de dezembro', titulo: 'Lançamento da Estação Criativa', cor: '#2E7D4F', claro: true,
+      texto: 'Arte, Formação e Diálogo Comunitário, no Espaço Cultura Christino Castro.' },
+    { vazio: true, titulo: 'Espaço aberto', texto: 'Aqui entram as próximas conquistas da associação.' }
+  ];
+
+  /* --- linha do tempo --- */
+  var trilho = document.getElementById('trilho');
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  trilho.innerHTML = LINHA.map(function (m) {
+    if (m.vazio) return '<article class="marco vazio"><span class="mais">+</span><h4>' + esc(m.titulo) + '</h4><p>' + esc(m.texto) + '</p></article>';
+    return '<article class="marco" style="--c:' + m.cor + (m.claro ? ';--tx:#FFF6E6' : '') + '"><span class="ano-m">' + esc(m.ano) + '</span>' +
+      (m.quando ? '<span class="quando">' + esc(m.quando) + '</span>' : '') + '<h4>' + esc(m.titulo) + '</h4><p>' + esc(m.texto) + '</p>' +
+      (m.confirmar ? '<span class="tag-confirmar">data a confirmar</span>' : '') + '</article>';
+  }).join('');
+  var prog = document.getElementById('prog');
+  function atualizaProg() { var max = trilho.scrollWidth - trilho.clientWidth; prog.style.width = (max > 0 ? 20 + 80 * trilho.scrollLeft / max : 100) + '%'; }
+  trilho.addEventListener('scroll', atualizaProg, { passive: true }); addEventListener('resize', atualizaProg); atualizaProg();
+  function passo(d) { var m = trilho.querySelector('.marco'); trilho.scrollBy({ left: d * (m.offsetWidth + 18), behavior: 'smooth' }); }
+  document.getElementById('ant').addEventListener('click', function () { passo(-1); });
+  document.getElementById('prox').addEventListener('click', function () { passo(1); });
+  trilho.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') passo(1); if (e.key === 'ArrowLeft') passo(-1); });
+  // arrastar com o mouse (no celular o dedo já arrasta)
+  var down = false, sx = 0, sl = 0;
+  trilho.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; sx = e.clientX; sl = trilho.scrollLeft; });
+  addEventListener('pointermove', function (e) { if (!down) return; var d = e.clientX - sx; if (Math.abs(d) > 4) trilho.classList.add('arrasta'); trilho.scrollLeft = sl - d; });
+  addEventListener('pointerup', function () { down = false; trilho.classList.remove('arrasta'); });
+
+  /* --- missão, visão e valores --- */
+  var mvv = document.getElementById('mvv'); mvv.dataset.k = 'missao';
+  mvv.querySelectorAll('[role=tab]').forEach(function (t) {
+    t.addEventListener('click', function () {
+      mvv.querySelectorAll('[role=tab]').forEach(function (o) { o.setAttribute('aria-selected', o === t); });
+      mvv.querySelectorAll('[data-p]').forEach(function (p) { p.hidden = p.dataset.p !== t.dataset.k; });
+      mvv.style.setProperty('--c', t.dataset.c); mvv.style.setProperty('--tc', t.dataset.tc); mvv.dataset.k = t.dataset.k;
+    });
+  });
+
+  /* --- o ano inteiro --- */
+  var NOMES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+  var COR_MES = ['#F28B30', '#F2B632', '#4FB0E8', '#C8532B', '#7FD08A', '#F2B632'];
+  var meses = document.getElementById('meses');
+  meses.innerHTML = NOMES.map(function (n, i) { return '<div class="mes' + (i === 5 ? ' sj on' : '') + '" style="--c:' + (i === 5 ? '#F2B632' : COR_MES[i % COR_MES.length]) + '">' + n + '</div>'; }).join('');
+  var btnAno = document.getElementById('btnAno'), leg = document.getElementById('anoLeg'), todos = false;
+  btnAno.addEventListener('click', function () {
+    todos = !todos;
+    meses.querySelectorAll('.mes').forEach(function (m, i) {
+      var sj = i === 5;
+      m.style.setProperty('--dl', todos ? (Math.abs(i - 5) * 0.09) + 's' : '0s');
+      m.classList.toggle('on', todos || sj);
+    });
+    btnAno.setAttribute('aria-pressed', todos);
+    btnAno.textContent = todos ? 'Voltar pro São João' : 'Acender o ano inteiro';
+    leg.textContent = todos ? 'É isso que a gente luta pra ter: condições pra trabalhar o ano inteiro.' : 'Quase todo mundo enxerga o São João.';
+  });
+
+  /* --- lutas: tocar gira a forma --- */
+  document.querySelectorAll('.lutas li').forEach(function (li) { li.addEventListener('click', function () { li.classList.toggle('gira'); }); });
+
+  /* --- topo ganha fundo ao rolar --- */
+  var topo = document.querySelector('.topo');
+  function rolou() { topo.classList.toggle('solido', scrollY > 80); }
+  addEventListener('scroll', rolou, { passive: true }); rolou();
+
+  /* --- aparecer ao rolar --- */
+  var rev = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduz) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vi'); io.unobserve(e.target); } }); }, { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+    rev.forEach(function (el, i) { el.style.transitionDelay = ((i % 4) * 70) + 'ms'; io.observe(el); });
+  } else rev.forEach(function (el) { el.classList.add('vi'); });
+
+  /* =====================================================
+     CONTATO: formulário que abre o WhatsApp com a mensagem pronta
+     ===================================================== */
+  var ZAP = '5589994136326';
+  var form = document.getElementById('form');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = new FormData(form), nome = (f.get('nome') || '').trim(), campoNome = form.nome.closest('.campo');
+    campoNome.classList.toggle('invalido', !nome); campoNome.querySelector('.erro').hidden = !!nome;
+    if (!nome) { form.nome.focus(); return; }
+    var grupo = (f.get('grupo') || '').trim(), msg = (f.get('msg') || '').trim();
+    var t = 'Olá! Meu nome é ' + nome + '.\nAssunto: ' + f.get('assunto') + '.';
+    if (grupo) t += '\nGrupo ou bairro: ' + grupo + '.';
+    if (msg) t += '\n\n' + msg;
+    t += '\n\nVim pelo site da ASQUAJUF.';
+    window.open('https://wa.me/' + ZAP + '?text=' + encodeURIComponent(t), '_blank', 'noopener');
+  });
+  form.nome.addEventListener('input', function () { form.nome.closest('.campo').classList.remove('invalido'); form.nome.closest('.campo').querySelector('.erro').hidden = true; });
+
+  var bc = document.getElementById('copiar');
+  bc.addEventListener('click', function () {
+    var txt = bc.dataset.txt, ok = function () { bc.textContent = 'Copiado!'; setTimeout(function () { bc.textContent = 'Copiar e-mail'; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function () { prompt('Copie o e-mail:', txt); });
+    else prompt('Copie o e-mail:', txt);
+  });
+
+  /* --- conquistas em números: contam de 0 até o valor quando aparecem --- */
+  var anosConq = document.getElementById('anosConq'); anosConq.dataset.n = new Date().getFullYear() - 2009;
+  function conta(el) {
+    var alvo = +el.dataset.n, suf = el.dataset.suf || '', ini = performance.now(), dur = 1400;
+    if (reduz) { el.textContent = alvo + suf; return; }
+    (function passo(t) { var k = Math.min(1, (t - ini) / dur), v = Math.round(alvo * (1 - Math.pow(1 - k, 3))); el.textContent = v + suf; if (k < 1) requestAnimationFrame(passo); })(ini);
+  }
+  var conts = document.querySelectorAll('.cont');
+  if ('IntersectionObserver' in window) {
+    var ioc = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { conta(e.target); ioc.unobserve(e.target); } }); }, { threshold: .6 });
+    conts.forEach(function (c) { ioc.observe(c); });
+  } else conts.forEach(function (c) { c.textContent = c.dataset.n + (c.dataset.suf || ''); });
+
+  /* ===== BRINCADEIRAS (opcional): se apagar a seção do HTML, este bloco simplesmente não roda ===== */
+  if (document.getElementById('brinque')) (function () {
+    var ZAPNUM = '5589994136326';
+    function ir(raiz, nome) { raiz.querySelectorAll('.tela').forEach(function (t) { t.hidden = t.dataset.t !== nome; }); }
+    function zap(txt) { return 'https://wa.me/?text=' + encodeURIComponent(txt); }
+    function sorte(a) { return a[(Math.random() * a.length) | 0]; }
+    var site = /^https?:/.test(location.href) ? '\n' + location.href.split('#')[0] : '';
+
+    /* ---------- JOGO: ensaio do marcador ---------- */
+    var jogo = document.getElementById('jogo'), fala = document.getElementById('fala'), fb = document.getElementById('jFb'), barra = document.getElementById('jBarra');
+    var CMD = [
+      { t: 'Anarriê!', k: 'anarrie' }, { t: 'Balancê!', k: 'balance' }, { t: 'Caminho da roça!', k: 'caminho' },
+      { t: 'Olha a cobra!', k: 'mentira' }, { t: 'Olha a chuva!', k: 'mentira' }
+    ];
+    var RODADAS = 10, J = { n: 0, ok: 0, k: '', trava: true, timer: 0, ult: '', rep: 0 };
+    var RESULT = [
+      { de: 0, ate: 3, t: 'Pisou no pé de todo mundo!', x: ['Calma, o par ainda tá sorrindo. Respira e tenta de novo.', 'O marcador já pediu pra você dançar mais devagar.'] },
+      { de: 4, ate: 6, t: 'Dançante de primeira viagem', x: ['Já dá pra rodar o salão sem derrubar o chapéu de ninguém.', 'Tá quase lá. Mais um ensaio e o par nem reclama.'] },
+      { de: 7, ate: 9, t: 'Brincante de respeito', x: ['O marcador já tá de olho em você pra ensaiar com a turma.', 'Poucos escapam da cobra desse jeito. Bom demais.'] },
+      { de: 10, ate: 10, t: 'Marcador oficial!', x: ['Pode assumir o microfone. Ninguém passa a cobra em você.', 'Perfeito! Até o sanfoneiro ficou de pé pra aplaudir.'] }
+    ];
+    var FATOS = [
+      'Você sabia? "Anarriê" vem do francês "en arrière", que quer dizer "pra trás".',
+      'Você sabia? "Balancê" vem do francês "balancez", que quer dizer "balance".',
+      'Você sabia? A quadrilha junina descende das quadrilhas de salão da França e virou a cara das festas de São João.',
+      'Você sabia? "Olha a cobra!" e "Olha a chuva!" são avisos do marcador. A turma responde: "É mentira!"'
+    ];
+    function mostra(msg, cls) { fb.textContent = msg; fb.className = 'fb ' + cls; }
+    function travaBotoes(v) { jogo.querySelectorAll('.respostas button').forEach(function (b) { b.disabled = v; }); }
+    function rodada() {
+      if (J.n >= RODADAS) return fimJogo();
+      J.n++; J.trava = false; travaBotoes(false); mostra('', '');
+      var c; do { c = Math.random() < .32 ? sorte(CMD.slice(3)) : sorte(CMD.slice(0, 3)); } while (c.t === J.ult && J.rep >= 1);
+      J.rep = c.t === J.ult ? J.rep + 1 : 0; J.ult = c.t; J.k = c.k;
+      fala.textContent = c.t; fala.style.animation = 'none'; void fala.offsetWidth; fala.style.animation = '';
+      document.getElementById('jRod').textContent = 'Rodada ' + J.n + ' de ' + RODADAS;
+      document.getElementById('jPts').textContent = J.ok + (J.ok === 1 ? ' acerto' : ' acertos');
+      var lim = Math.max(1500, 2800 - (J.n - 1) * 140);
+      barra.style.transition = 'none'; barra.style.width = '100%'; void barra.offsetWidth;
+      barra.style.transition = 'width ' + lim + 'ms linear'; barra.style.width = '0%';
+      clearTimeout(J.timer); J.timer = setTimeout(function () { resolve(null); }, lim);
+    }
+    function resolve(r) {
+      if (J.trava) return; J.trava = true; clearTimeout(J.timer); travaBotoes(true);
+      var certo = r === J.k;
+      if (certo) { J.ok++; mostra(sorte(['Boa!', 'Na batida!', 'Certinho!', 'Isso!']), 'ok'); }
+      else if (r === null) mostra('Demorou! O par já foi embora.', 'erro');
+      else if (J.k === 'mentira') mostra('Caiu na cobra! Era mentira.', 'erro');
+      else if (r === 'mentira') mostra('Não era mentira, não!', 'erro');
+      else { mostra('Pisou no pé do par!', 'erro'); if (navigator.vibrate) navigator.vibrate(60); }
+      document.getElementById('jPts').textContent = J.ok + (J.ok === 1 ? ' acerto' : ' acertos');
+      setTimeout(rodada, 800);
+    }
+    function fimJogo() {
+      var rs = RESULT.filter(function (r) { return J.ok >= r.de && J.ok <= r.ate; })[0];
+      document.getElementById('jPlacar').textContent = J.ok + ' de ' + RODADAS;
+      document.getElementById('jTitulo').textContent = rs.t; document.getElementById('jTexto').textContent = sorte(rs.x);
+      document.getElementById('jFato').textContent = sorte(FATOS);
+      document.getElementById('jZap').href = zap('Fiz ' + J.ok + ' de ' + RODADAS + ' no Ensaio do marcador da ASQUAJUF: "' + rs.t + '" Será que você aguenta?' + site);
+      ir(jogo, 'fim');
+    }
+    function comecaJogo() { J.n = 0; J.ok = 0; J.ult = ''; J.rep = 0; ir(jogo, 'jogo'); fala.textContent = 'Prepara!'; travaBotoes(true); J.trava = true; mostra('', ''); barra.style.transition = 'none'; barra.style.width = '100%'; clearTimeout(J.timer); J.timer = setTimeout(rodada, 900); }
+    jogo.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.a === 'comecar') comecaJogo();
+      else if (b.dataset.r) resolve(b.dataset.r);
+    });
+    addEventListener('keydown', function (e) { var m = { 1: 'anarrie', 2: 'balance', 3: 'caminho', 4: 'mentira' }[e.key]; if (m && !jogo.querySelector('[data-t=jogo]').hidden) resolve(m); });
+
+    /* ---------- QUIZ: qual é o seu papel na quadrilha? ---------- */
+    var quiz = document.getElementById('quiz');
+    var PAPEIS = {
+      marcador: { n: 'Marcador', c: '#F28B30', x: 'Todo mundo obedece você, mesmo sem querer. Só cuidado com a cobra: ela também grita na sua direção.' },
+      noiva: { n: 'Noiva', c: '#C8532B', x: 'Entrada triunfal, passo certo e olhar de quem já escolheu o par. O salão inteiro olha, e você sabe disso.' },
+      noivo: { n: 'Noivo', c: '#0069A3', x: 'Diz que tá tranquilo, mas o chapéu não para de tremer. No fim, é por você que todo mundo torce.' },
+      padre: { n: 'Padre', c: '#2E7D4F', x: 'Fala pouco, abençoa tudo e ainda dá um jeito da festa não acabar cedo. Paz e muito forró.' },
+      delegado: { n: 'Delegado', c: '#F2B632', x: 'Chega com cara de sério, faz a ronda e jura que não tá gostando. Mas no fundo também quer dançar.' }
+    };
+    var PERG = [
+      ['Você chega na festa junina. O que faz primeiro?', [['Pego o microfone e organizo todo mundo', 'marcador'], ['Entro devagar pra todo mundo me ver chegar', 'noiva'], ['Disfarço o nervosismo e vou atrás de uma pamonha', 'noivo'], ['Dou uma olhada geral pra ver se tá tudo em ordem', 'delegado']]],
+      ['Começou uma confusão no meio da dança. E você?', [['Aviso no grito: "Olha a cobra!"', 'marcador'], ['Vou lá resolver com toda a autoridade', 'delegado'], ['Chamo todo mundo pra respirar e conversar', 'padre'], ['Finjo que não vi e continuo dançando', 'noivo']]],
+      ['Que roupa você escolhe?', [['A mais bonita da festa, com fita e tudo', 'noiva'], ['Chapéu de palha e camisa xadrez, sem pensar muito', 'noivo'], ['Algo calmo, que passe paz', 'padre'], ['Qualquer uma, desde que dê pra falar alto', 'marcador']]],
+      ['Qual frase mais parece com você?', [['"Deixa comigo, eu organizo."', 'marcador'], ['"Calma, tudo se resolve."', 'padre'], ['"Eu vi tudo, hein."', 'delegado'], ['"Hoje eu tô arrasando, pode olhar."', 'noiva']]],
+      ['Fim da noite. Onde você está?', [['Rodando no meio do salão', 'noiva'], ['Ainda no microfone, chamando a última dança', 'marcador'], ['Fazendo a ronda pra todo mundo chegar bem em casa', 'delegado'], ['Perto da comida, esperando passar o nervoso', 'noivo']]]
+    ];
+    var Q = { i: 0, pts: {}, ordem: [] };
+    function pergunta() {
+      var p = PERG[Q.i];
+      document.getElementById('qPontos').innerHTML = PERG.map(function (_, k) { return '<i class="' + (k <= Q.i ? 'on' : '') + '"></i>'; }).join('');
+      document.getElementById('qPergunta').textContent = p[0];
+      var box = document.getElementById('qOpcoes'); box.innerHTML = '';
+      p[1].forEach(function (o) { var b = document.createElement('button'); b.type = 'button'; b.textContent = o[0]; b.dataset.p = o[1]; box.appendChild(b); });
+      ir(quiz, 'pergunta');
+    }
+    function resultado() {
+      var melhor = null;
+      Q.ordem.slice().reverse().forEach(function (k) { if (melhor === null || Q.pts[k] > Q.pts[melhor]) melhor = k; }); // empate: vale o último que você escolheu
+      var p = PAPEIS[melhor];
+      document.getElementById('qPapel').textContent = p.n; document.getElementById('qTexto').textContent = p.x;
+      document.getElementById('qForma').style.setProperty('--c', p.c);
+      document.getElementById('qZap').href = zap('Fiz o quiz da ASQUAJUF e meu papel na quadrilha é: ' + p.n + '! E o seu?' + site);
+      document.getElementById('qQuero').href = 'https://wa.me/' + ZAPNUM + '?text=' + encodeURIComponent('Olá! Fiz o quiz do site e meu papel é ' + p.n + '. Quero dançar quadrilha com vocês!');
+      ir(quiz, 'resultado');
+    }
+    function comecaQuiz() { Q = { i: 0, pts: {}, ordem: [] }; pergunta(); }
+    quiz.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.a) return comecaQuiz();
+      if (b.dataset.p) { Q.pts[b.dataset.p] = (Q.pts[b.dataset.p] || 0) + 1; Q.ordem.push(b.dataset.p); Q.i++; Q.i < PERG.length ? pergunta() : resultado(); }
+    });
+  })();
+
+  /* --- contato: os quadradinhos de e-mail e endereço mostram o painel embaixo --- */
+  var tilesBtn = document.querySelectorAll('.tile[data-info]');
+  tilesBtn.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tilesBtn.forEach(function (o) { var on = o === t; o.classList.toggle('on', on); o.setAttribute('aria-expanded', on); });
+      document.querySelectorAll('#info [data-i]').forEach(function (p) { p.hidden = p.dataset.i !== t.dataset.info; });
+      document.getElementById('info').style.borderLeftColor = getComputedStyle(t).getPropertyValue('--c');
+    });
+  });
+
+  /* --- projetos: contagem do evento em destaque e cartas que viram --- */
+  var dst = document.getElementById('destaque');
+  if (dst) {
+    var dq = document.getElementById('destFalta'), alvo = new Date(dst.dataset.data), agora = new Date();
+    var d0 = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate()), d1 = new Date(alvo.getFullYear(), alvo.getMonth(), alvo.getDate());
+    var dd = Math.round((d1 - d0) / 86400000);
+    dq.textContent = dd < 0 ? 'Já aconteceu. Obrigado a quem veio!' : dd === 0 ? 'É hoje! Te esperamos.' : dd === 1 ? 'É amanhã!' : 'Faltam ' + dd + ' dias';
+    if (dd < 0) { var sp = dst.querySelector('.selo-prox'); if (sp) sp.textContent = 'Último evento'; }
+  }
+  document.querySelectorAll('button.carta').forEach(function (c) {
+    c.addEventListener('click', function () { c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true'); });
+  });
+
+  /* =====================================================================
+     CONTEÚDO PRA PREENCHER (fotos, vídeos, documentos, apoiadores)
+     Quando a cliente mandar o material, é só completar as listas abaixo.
+     Fotos ficam na pasta img/memoria/. PDFs na pasta docs/.
+     ===================================================================== */
+  // Fotos: { src:'img/memoria/nome.jpg', legenda:'Quadrilha tal, 2012', epoca:'antiga' ou 'recente' }
+  var FOTOS = [];
+  // Vídeos: { titulo:'Nome do vídeo', link:'https://...', capa:'img/memoria/capa.jpg' (opcional), sub:'Instagram' }
+  var VIDEOS = [];
+  // Documentos: { t:'Título', d:'Descrição', ano:'2017', cat:'rec'|'inst'|'cont', pdf:'docs/arquivo.pdf' (vazio = em breve) }
+  var DOCS = [
+    { t:'Utilidade Pública Municipal', d:'Lei nº 798/2017', ano:'2017', cat:'rec', pdf:'' },
+    { t:'Utilidade Pública Estadual', d:'Lei nº 8.647, de 11 de abril de 2025', ano:'2025', cat:'rec', pdf:'' },
+    { t:'Ponto de Cultura (Ministério da Cultura)', d:'Reconhecimento federal, ID 2426783', ano:'2025', cat:'rec', pdf:'' },
+    { t:'Ponto de Cultura (Secult-PI)', d:'Reconhecimento estadual, por edital', ano:'2025', cat:'rec', pdf:'' },
+    { t:'Estatuto social', d:'As regras da associação.', ano:'', cat:'inst', pdf:'', vaga:true },
+    { t:'Documentos de fundação', d:'Registro da formalização, em 30 de abril de 2009.', ano:'2009', cat:'inst', pdf:'', vaga:true },
+    { t:'CNPJ e certidões', d:'Situação cadastral e certidões em dia.', ano:'', cat:'inst', pdf:'', vaga:true },
+    { t:'Prestação de contas', d:'Relatório do que foi feito com os recursos.', ano:'', cat:'cont', pdf:'', vaga:true }
+  ];
+  // Apoiadores: { nome:'Nome', sub:'Como apoia', logo:'img/apoio/logo.png' (opcional), site:'https://...' (opcional), cor:'#0069A3' }
+  var APOIO = [
+    { nome:'Instituto Equatorial', sub:'Patrocínio da Estação Criativa', cor:'#0069A3' },
+    { nome:'Grupo Equatorial', sub:'Patrocínio da Estação Criativa', cor:'#2E7D4F' },
+    { nome:'PNAB', sub:'Recursos da Estação Criativa', cor:'#C8532B' },
+    { nome:'Cultura Viva', sub:'Recursos da Estação Criativa', cor:'#F28B30', tx:'#06223b' },
+    { nome:'Secult-PI', sub:'Recursos da Estação Criativa', cor:'#06384f' }
+  ];
+
+  function esc(t) { var d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML; }
+  function mostraAoRolar(lista) { lista.querySelectorAll('.reveal').forEach(function (e) { e.classList.add('vi'); }); }
+
+  /* --- fotos nas pessoas (Quem somos): é só pôr o caminho em data-foto --- */
+  document.querySelectorAll('.avatar[data-foto]').forEach(function (a) {
+    var f = a.getAttribute('data-foto');
+    if (!f) return;
+    var im = new Image(); im.alt = ''; im.src = f; a.classList.add('tem-foto'); a.textContent = ''; a.appendChild(im);
+  });
+
+  /* --- memória: galeria com filtro e foto ampliada --- */
+  var gal = document.getElementById('galeria');
+  if (gal) {
+    var IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10.5" r="2" fill="currentColor"/><path d="M4 17l5-4.5 4 3 3-2.5 4 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+    var CORES = [['#F28B30', '#06223b'], ['#0069A3', '#FFF6E6'], ['#C8532B', '#FFF6E6'], ['#2E7D4F', '#FFF6E6'], ['#F2B632', '#06223b'], ['#4FB0E8', '#06223b']];
+    var itens = FOTOS.length ? FOTOS : [
+      { epoca: 'antiga' }, { epoca: 'antiga' }, { epoca: 'antiga' }, { epoca: 'recente' }, { epoca: 'recente' }, { epoca: 'recente' }
+    ];
+    var filtro = 'todas', abertas = [], pos = 0;
+    var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'), lbLeg = document.getElementById('lbLeg');
+    function desenha() {
+      gal.innerHTML = ''; abertas = [];
+      itens.forEach(function (it, i) {
+        if (filtro !== 'todas' && it.epoca !== filtro) return;
+        var li = document.createElement('li'), c = CORES[i % CORES.length];
+        if (it.src) {
+          li.innerHTML = '<button type="button" class="foto" data-i="' + abertas.length + '"><img loading="lazy" src="' + esc(it.src) + '" alt="' + esc(it.legenda) + '">' + (it.legenda ? '<span class="leg">' + esc(it.legenda) + '</span>' : '') + '</button>';
+          abertas.push(it);
+        } else {
+          li.innerHTML = '<div class="foto vaga" style="--c:' + c[0] + ';--tx:' + c[1] + '">' + IC + '<b>' + (it.epoca === 'antiga' ? 'Foto antiga' : 'Foto recente') + '</b><small>em breve</small></div>';
+        }
+        gal.appendChild(li);
+      });
+    }
+    function abre(i) { pos = (i + abertas.length) % abertas.length; var f = abertas[pos]; lbImg.src = f.src; lbImg.alt = f.legenda || ''; lbLeg.textContent = f.legenda || ''; lb.hidden = false; document.body.style.overflow = 'hidden'; }
+    function fecha() { lb.hidden = true; document.body.style.overflow = ''; }
+    gal.addEventListener('click', function (e) { var b = e.target.closest('button.foto'); if (b) abre(+b.dataset.i); });
+    document.getElementById('lbFechar').onclick = fecha;
+    document.getElementById('lbAnt').onclick = function () { abre(pos - 1); };
+    document.getElementById('lbProx').onclick = function () { abre(pos + 1); };
+    lb.addEventListener('click', function (e) { if (e.target === lb) fecha(); });
+    document.addEventListener('keydown', function (e) {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') fecha(); else if (e.key === 'ArrowLeft') abre(pos - 1); else if (e.key === 'ArrowRight') abre(pos + 1);
+    });
+    document.getElementById('filtroFotos').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      this.querySelectorAll('button').forEach(function (o) { o.classList.toggle('on', o === b); });
+      filtro = b.dataset.f; desenha();
+    });
+    desenha();
+
+    var vd = document.getElementById('videos');
+    var vv = VIDEOS.length ? VIDEOS : [{}, {}];
+    var PLAY = '<span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span>';
+    vv.forEach(function (v) {
+      var li = document.createElement('li');
+      if (v.link) li.innerHTML = '<a class="video" target="_blank" rel="noopener" href="' + esc(v.link) + '"' + (v.capa ? ' style="background-image:linear-gradient(transparent 40%,rgba(6,34,59,.8)),url(' + esc(v.capa) + ')"' : '') + '>' + PLAY + '<b>' + esc(v.titulo) + '</b><small>' + esc(v.sub || 'Assistir') + '</small></a>';
+      else li.innerHTML = '<div class="video vaga">' + PLAY + '<b>Vídeo em breve</b></div>';
+      vd.appendChild(li);
+    });
+  }
+
+  /* --- transparência: cartões de documentos com filtro --- */
+  var docsUl = document.getElementById('docs');
+  if (docsUl) {
+    var ICD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5M10 13h6M10 17h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    var CAT = { rec: ['#0069A3', '#FFF6E6'], inst: ['#F28B30', '#06223b'], cont: ['#2E7D4F', '#FFF6E6'] };
+    var publicados = DOCS.filter(function (d) { return d.pdf; }).length;
+    document.getElementById('docConta').textContent = publicados + ' de ' + DOCS.length + ' documentos com arquivo publicado';
+    document.getElementById('docBarra').style.width = Math.round(publicados / DOCS.length * 100) + '%';
+    function desenhaDocs(f) {
+      docsUl.innerHTML = '';
+      DOCS.forEach(function (d) {
+        if (f !== 'todos' && d.cat !== f) return;
+        var c = CAT[d.cat] || CAT.inst, li = document.createElement('li');
+        li.innerHTML = '<article class="doc' + (d.pdf ? '' : ' vaga') + '" style="--c:' + c[0] + ';--tx:' + c[1] + '"><div class="doc-topo"><span class="doc-ico">' + ICD + '</span><span class="doc-ano">' + esc(d.ano) + '</span></div><h3>' + esc(d.t) + '</h3><p>' + esc(d.d) + '</p>' +
+          (d.pdf ? '<a class="btn primario" target="_blank" rel="noopener" href="' + esc(d.pdf) + '">Abrir PDF</a>' : '<span class="btn off">Documento em breve</span>') + '</article>';
+        docsUl.appendChild(li);
+      });
+    }
+    document.getElementById('filtroDocs').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      this.querySelectorAll('button').forEach(function (o) { o.classList.toggle('on', o === b); });
+      desenhaDocs(b.dataset.f);
+    });
+    desenhaDocs('todos');
+  }
+
+  /* --- apoiadores --- */
+  var apUl = document.getElementById('apoiadores');
+  if (apUl) {
+    APOIO.forEach(function (a) {
+      var li = document.createElement('li'), tag = a.site ? 'a' : 'div';
+      li.innerHTML = '<' + tag + ' class="apoiador" style="--c:' + (a.cor || '#0069A3') + ';--tx:' + (a.tx || '#FFF6E6') + '"' + (a.site ? ' target="_blank" rel="noopener" href="' + esc(a.site) + '"' : '') + '>' +
+        (a.logo ? '<img src="' + esc(a.logo) + '" alt="' + esc(a.nome) + '">' : '<b>' + esc(a.nome) + '</b>') + '<small>' + esc(a.sub) + '</small></' + tag + '>';
+      apUl.appendChild(li);
+    });
+    var v = document.createElement('li');
+    v.innerHTML = '<div class="apoiador vaga"><b>Seu nome aqui</b><small>Apoie a cultura de Floriano</small></div>';
+    apUl.appendChild(v);
+  }
+})();
