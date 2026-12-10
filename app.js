@@ -393,7 +393,7 @@
   var gal = document.getElementById('galeria');
   if (gal) {
     var IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10.5" r="2" fill="currentColor"/><path d="M4 17l5-4.5 4 3 3-2.5 4 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
-    var CORES = [['#F28B30', '#06223b'], ['#0069A3', '#FFF6E6'], ['#C8532B', '#FFF6E6'], ['#2E7D4F', '#FFF6E6'], ['#F2B632', '#06223b'], ['#4FB0E8', '#06223b']];
+    var CORES_FOTO = [['#F28B30', '#06223b'], ['#0069A3', '#FFF6E6'], ['#C8532B', '#FFF6E6'], ['#2E7D4F', '#FFF6E6'], ['#F2B632', '#06223b'], ['#4FB0E8', '#06223b']];
     var itens = FOTOS.length ? FOTOS : [
       { epoca: 'antiga' }, { epoca: 'antiga' }, { epoca: 'antiga' }, { epoca: 'recente' }, { epoca: 'recente' }, { epoca: 'recente' }
     ];
@@ -403,7 +403,7 @@
       gal.innerHTML = ''; abertas = [];
       itens.forEach(function (it, i) {
         if (filtro !== 'todas' && it.epoca !== filtro) return;
-        var li = document.createElement('li'), c = CORES[i % CORES.length];
+        var li = document.createElement('li'), c = CORES_FOTO[i % CORES_FOTO.length];
         if (it.src) {
           li.innerHTML = '<button type="button" class="foto" data-i="' + abertas.length + '"><img loading="lazy" src="' + esc(it.src) + '" alt="' + esc(it.legenda) + '">' + (it.legenda ? '<span class="leg">' + esc(it.legenda) + '</span>' : '') + '</button>';
           abertas.push(it);
