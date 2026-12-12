@@ -179,7 +179,7 @@
   /* =====================================================
      CONTATO: formulário que abre o WhatsApp com a mensagem pronta
      ===================================================== */
-  var ZAP = '5589994136326';
+  var ZAP = '5586995606327';
   var form = document.getElementById('form');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -217,7 +217,7 @@
 
   /* ===== BRINCADEIRAS (opcional): se apagar a seção do HTML, este bloco simplesmente não roda ===== */
   if (document.getElementById('brinque')) (function () {
-    var ZAPNUM = '5589994136326';
+    var ZAPNUM = '5586995606327';
     function ir(raiz, nome) { raiz.querySelectorAll('.tela').forEach(function (t) { t.hidden = t.dataset.t !== nome; }); }
     function zap(txt) { return 'https://wa.me/?text=' + encodeURIComponent(txt); }
     function sorte(a) { return a[(Math.random() * a.length) | 0]; }
@@ -445,7 +445,7 @@
         '<div class="of-corpo">' + (faz ? '<p class="of-falta' + (i === proxima ? ' prox' : '') + '">' + faz + '</p>' : '') +
         '<h4>' + esc(o.nome) + '</h4>' + (o.tema ? '<p class="of-tema">' + esc(o.tema) + '</p>' : '') +
         '<p class="of-info">' + esc(o.quando) + '<br>' + esc(o.quem) + '</p>' +
-        (t > agora ? '<a class="btn primario" target="_blank" rel="noopener" href="https://wa.me/5589994136326?text=' + encodeURIComponent('Quero participar da oficina ' + o.nome + '! Vim pelo site da ASQUAJUF.') + '">Quero participar</a>' : '') +
+        (t > agora ? '<a class="btn primario" target="_blank" rel="noopener" href="https://wa.me/5586995606327?text=' + encodeURIComponent('Quero participar da oficina ' + o.nome + '! Vim pelo site da ASQUAJUF.') + '">Quero participar</a>' : '') +
         '</div></article>';
       ofUl.appendChild(li);
     });
