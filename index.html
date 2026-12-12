@@ -267,6 +267,10 @@
       </div>
     </article>
 
+    <h3 class="proj-titulo reveal">Oficinas</h3>
+    <p class="proj-dica reveal">No Espaço Cultural Christino Castro. Toque no cartaz pra ampliar.</p>
+    <ul class="oficinas" id="oficinas"></ul>
+
     <h3 class="proj-titulo reveal">Projetos que andam o ano inteiro</h3>
     <p class="proj-dica reveal">Toque no card pra virar.</p>
 
@@ -322,12 +326,6 @@
     <ul class="videos" id="videos"></ul>
   </div>
 
-  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
-    <button type="button" class="lb-x" id="lbFechar" aria-label="Fechar">×</button>
-    <button type="button" class="lb-s esq" id="lbAnt" aria-label="Foto anterior">←</button>
-    <figure><img id="lbImg" alt=""><figcaption id="lbLeg"></figcaption></figure>
-    <button type="button" class="lb-s dir" id="lbProx" aria-label="Próxima foto">→</button>
-  </div>
 </section>
 
 <!-- ===== TRANSPARÊNCIA ===== -->
@@ -543,6 +541,12 @@
 </footer>
 </main>
 
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+    <button type="button" class="lb-x" id="lbFechar" aria-label="Fechar">×</button>
+    <button type="button" class="lb-s esq" id="lbAnt" aria-label="Anterior">←</button>
+    <figure><img id="lbImg" alt=""><figcaption id="lbLeg"></figcaption></figure>
+    <button type="button" class="lb-s dir" id="lbProx" aria-label="Próxima">→</button>
+  </div>
 <script src="app.js"></script>
 </body>
 </html>

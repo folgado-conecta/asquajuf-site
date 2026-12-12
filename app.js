@@ -356,14 +356,21 @@
      Fotos ficam na pasta img/memoria/. PDFs na pasta docs/.
      ===================================================================== */
   // Fotos: { src:'img/memoria/nome.jpg', legenda:'Quadrilha tal, 2012', epoca:'antiga' ou 'recente' }
-  var FOTOS = [];
+  var FOTOS = [
+    { src:'img/memoria/boi-brincantes-2.jpg', legenda:'Brincante com figurino de boi', epoca:'recente' },
+    { src:'img/memoria/boi-brincantes-1.jpg', legenda:'Brincantes e o boi', epoca:'recente' },
+    { src:'img/memoria/casal-quadrilha-1.jpg', legenda:'Casal de quadrilha junina', epoca:'recente' },
+    { src:'img/memoria/casal-quadrilha-2.jpg', legenda:'Casal de quadrilha junina', epoca:'recente' },
+    { src:'img/memoria/secult-grupo.jpg', legenda:'Cerimônia da Secult-PI', epoca:'recente' },
+    { src:'img/memoria/secult-certificado.jpg', legenda:'Cerimônia da Secult-PI', epoca:'recente' }
+  ];
   // Vídeos: { titulo:'Nome do vídeo', link:'https://...', capa:'img/memoria/capa.jpg' (opcional), sub:'Instagram' }
   var VIDEOS = [];
   // Documentos: { t:'Título', d:'Descrição', ano:'2017', cat:'rec'|'inst'|'cont', pdf:'docs/arquivo.pdf' (vazio = em breve) }
   var DOCS = [
     { t:'Utilidade Pública Municipal', d:'Lei nº 798/2017', ano:'2017', cat:'rec', pdf:'' },
-    { t:'Utilidade Pública Estadual', d:'Lei nº 8.647, de 11 de abril de 2025', ano:'2025', cat:'rec', pdf:'' },
-    { t:'Ponto de Cultura (Ministério da Cultura)', d:'Reconhecimento federal, ID 2426783', ano:'2025', cat:'rec', pdf:'' },
+    { t:'Utilidade Pública Estadual', d:'Lei nº 8.647, de 11 de abril de 2025. Publicada no Diário Oficial do Estado do Piauí.', ano:'2025', cat:'rec', pdf:'', img:'img/docs/lei-8647', botao:'Ver documento' },
+    { t:'Ponto de Cultura (Ministério da Cultura)', d:'Certificado pelo Ministério da Cultura, ID 2426783. Certificação em 03/12/2025.', ano:'2025', cat:'rec', pdf:'', img:'img/docs/certificado', botao:'Ver certificado' },
     { t:'Ponto de Cultura (Secult-PI)', d:'Reconhecimento estadual, por edital', ano:'2025', cat:'rec', pdf:'' },
     { t:'Estatuto social', d:'As regras da associação.', ano:'', cat:'inst', pdf:'', vaga:true },
     { t:'Documentos de fundação', d:'Registro da formalização, em 30 de abril de 2009.', ano:'2009', cat:'inst', pdf:'', vaga:true },
@@ -389,6 +396,61 @@
     var im = new Image(); im.alt = ''; im.src = f; a.classList.add('tem-foto'); a.textContent = ''; a.appendChild(im);
   });
 
+  /* --- imagem ampliada (serve pra fotos, cartazes e documentos) --- */
+  var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'), lbLeg = document.getElementById('lbLeg');
+  var lbLista = [], lbPos = 0;
+  function abreLista(lista, i) {
+    if (!lb || !lista.length) return;
+    lbLista = lista; lbPos = (i + lista.length) % lista.length;
+    var f = lista[lbPos];
+    lbImg.src = f.src; lbImg.alt = f.legenda || ''; lbLeg.textContent = f.legenda || '';
+    document.getElementById('lbAnt').hidden = document.getElementById('lbProx').hidden = lista.length < 2;
+    lb.hidden = false; document.body.style.overflow = 'hidden';
+  }
+  function fechaLb() { lb.hidden = true; document.body.style.overflow = ''; }
+  if (lb) {
+    document.getElementById('lbFechar').onclick = fechaLb;
+    document.getElementById('lbAnt').onclick = function () { abreLista(lbLista, lbPos - 1); };
+    document.getElementById('lbProx').onclick = function () { abreLista(lbLista, lbPos + 1); };
+    lb.addEventListener('click', function (e) { if (e.target === lb) fechaLb(); });
+    document.addEventListener('keydown', function (e) {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') fechaLb(); else if (e.key === 'ArrowLeft') abreLista(lbLista, lbPos - 1); else if (e.key === 'ArrowRight') abreLista(lbLista, lbPos + 1);
+    });
+  }
+
+  /* --- oficinas --- */
+  var OFICINAS = [
+    { nome:'Produção Cultural', tema:'Elaboração de projetos culturais, captação de recursos e prestação de contas', quem:'Instrutor Allan Aquino', data:'2026-12-16T19:00:00-03:00', quando:'16 de dezembro, às 19h', img:'img/oficinas/producao', cor:'#F28B30' },
+    { nome:'Adereços e Cenografia', tema:'', quem:'Instrutor Suellyo Shayllon', data:'2026-12-18T14:00:00-03:00', quando:'18 de dezembro, às 14h', img:'img/oficinas/adercos', cor:'#0069A3' },
+    { nome:'Mídia e Comunicação', tema:'', quem:'Instrutora Anizia Carvalho', data:'2027-01-08T14:00:00-03:00', quando:'8 de janeiro, às 14h', img:'img/oficinas/midia', cor:'#2E7D4F' }
+  ];
+  var ofUl = document.getElementById('oficinas');
+  if (ofUl) {
+    var agora = Date.now(), proxima = -1;
+    OFICINAS.forEach(function (o, i) { if (proxima < 0 && new Date(o.data).getTime() > agora) proxima = i; });
+    var cartazes = OFICINAS.map(function (o) { return { src: o.img + '.jpg', legenda: 'Oficina ' + o.nome + ', ' + o.quando }; });
+    OFICINAS.forEach(function (o, i) {
+      var t = new Date(o.data).getTime(), faz = '';
+      if (t <= agora) faz = 'Já aconteceu';
+      else if (i === proxima) {
+        var d = Math.ceil((t - agora) / 864e5);
+        faz = d <= 1 ? 'É amanhã' : 'Faltam ' + d + ' dias';
+      }
+      var li = document.createElement('li');
+      li.className = 'reveal vi';
+      li.innerHTML = '<article class="oficina' + (t <= agora ? ' passou' : '') + '" style="--c:' + o.cor + '">' +
+        '<button type="button" class="of-img" data-i="' + i + '" aria-label="Ampliar cartaz da oficina ' + esc(o.nome) + '"><img loading="lazy" width="360" height="360" src="' + o.img + '-mini.jpg" alt="Cartaz da oficina ' + esc(o.nome) + '"></button>' +
+        '<div class="of-corpo">' + (faz ? '<p class="of-falta' + (i === proxima ? ' prox' : '') + '">' + faz + '</p>' : '') +
+        '<h4>' + esc(o.nome) + '</h4>' + (o.tema ? '<p class="of-tema">' + esc(o.tema) + '</p>' : '') +
+        '<p class="of-info">' + esc(o.quando) + '<br>' + esc(o.quem) + '</p>' +
+        (t > agora ? '<a class="btn primario" target="_blank" rel="noopener" href="https://wa.me/5589994136326?text=' + encodeURIComponent('Quero participar da oficina ' + o.nome + '! Vim pelo site da ASQUAJUF.') + '">Quero participar</a>' : '') +
+        '</div></article>';
+      ofUl.appendChild(li);
+    });
+    ofUl.addEventListener('click', function (e) { var b = e.target.closest('button.of-img'); if (b) abreLista(cartazes, +b.dataset.i); });
+  }
+
   /* --- memória: galeria com filtro e foto ampliada --- */
   var gal = document.getElementById('galeria');
   if (gal) {
@@ -397,12 +459,13 @@
     var itens = FOTOS.length ? FOTOS : [
       { epoca: 'antiga' }, { epoca: 'antiga' }, { epoca: 'antiga' }, { epoca: 'recente' }, { epoca: 'recente' }, { epoca: 'recente' }
     ];
-    var filtro = 'todas', abertas = [], pos = 0;
-    var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'), lbLeg = document.getElementById('lbLeg');
+    var filtro = 'todas', abertas = [];
     function desenha() {
       gal.innerHTML = ''; abertas = [];
-      itens.forEach(function (it, i) {
-        if (filtro !== 'todas' && it.epoca !== filtro) return;
+      var lista = itens;
+      if (filtro !== 'todas' && !itens.some(function (x) { return x.epoca === filtro; })) lista = [{ epoca: filtro }, { epoca: filtro }, { epoca: filtro }];
+      lista.forEach(function (it, i) {
+        if (lista === itens && filtro !== 'todas' && it.epoca !== filtro) return;
         var li = document.createElement('li'), c = CORES_FOTO[i % CORES_FOTO.length];
         if (it.src) {
           li.innerHTML = '<button type="button" class="foto" data-i="' + abertas.length + '"><img loading="lazy" src="' + esc(it.src) + '" alt="' + esc(it.legenda) + '">' + (it.legenda ? '<span class="leg">' + esc(it.legenda) + '</span>' : '') + '</button>';
@@ -413,17 +476,7 @@
         gal.appendChild(li);
       });
     }
-    function abre(i) { pos = (i + abertas.length) % abertas.length; var f = abertas[pos]; lbImg.src = f.src; lbImg.alt = f.legenda || ''; lbLeg.textContent = f.legenda || ''; lb.hidden = false; document.body.style.overflow = 'hidden'; }
-    function fecha() { lb.hidden = true; document.body.style.overflow = ''; }
-    gal.addEventListener('click', function (e) { var b = e.target.closest('button.foto'); if (b) abre(+b.dataset.i); });
-    document.getElementById('lbFechar').onclick = fecha;
-    document.getElementById('lbAnt').onclick = function () { abre(pos - 1); };
-    document.getElementById('lbProx').onclick = function () { abre(pos + 1); };
-    lb.addEventListener('click', function (e) { if (e.target === lb) fecha(); });
-    document.addEventListener('keydown', function (e) {
-      if (lb.hidden) return;
-      if (e.key === 'Escape') fecha(); else if (e.key === 'ArrowLeft') abre(pos - 1); else if (e.key === 'ArrowRight') abre(pos + 1);
-    });
+    gal.addEventListener('click', function (e) { var b = e.target.closest('button.foto'); if (b) abreLista(abertas, +b.dataset.i); });
     document.getElementById('filtroFotos').addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       this.querySelectorAll('button').forEach(function (o) { o.classList.toggle('on', o === b); });
@@ -447,7 +500,7 @@
   if (docsUl) {
     var ICD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5M10 13h6M10 17h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
     var CAT = { rec: ['#0069A3', '#FFF6E6'], inst: ['#F28B30', '#06223b'], cont: ['#2E7D4F', '#FFF6E6'] };
-    var publicados = DOCS.filter(function (d) { return d.pdf; }).length;
+    var publicados = DOCS.filter(function (d) { return d.pdf || d.img; }).length;
     document.getElementById('docConta').textContent = publicados + ' de ' + DOCS.length + ' documentos com arquivo publicado';
     document.getElementById('docBarra').style.width = Math.round(publicados / DOCS.length * 100) + '%';
     function desenhaDocs(f) {
@@ -455,11 +508,16 @@
       DOCS.forEach(function (d) {
         if (f !== 'todos' && d.cat !== f) return;
         var c = CAT[d.cat] || CAT.inst, li = document.createElement('li');
-        li.innerHTML = '<article class="doc' + (d.pdf ? '' : ' vaga') + '" style="--c:' + c[0] + ';--tx:' + c[1] + '"><div class="doc-topo"><span class="doc-ico">' + ICD + '</span><span class="doc-ano">' + esc(d.ano) + '</span></div><h3>' + esc(d.t) + '</h3><p>' + esc(d.d) + '</p>' +
-          (d.pdf ? '<a class="btn primario" target="_blank" rel="noopener" href="' + esc(d.pdf) + '">Abrir PDF</a>' : '<span class="btn off">Documento em breve</span>') + '</article>';
+        li.innerHTML = '<article class="doc' + (d.pdf || d.img ? '' : ' vaga') + '" style="--c:' + c[0] + ';--tx:' + c[1] + '"><div class="doc-topo"><span class="doc-ico">' + ICD + '</span><span class="doc-ano">' + esc(d.ano) + '</span></div><h3>' + esc(d.t) + '</h3>' + (d.img ? '<button type="button" class="doc-img" data-img="' + d.img + '" aria-label="Ampliar ' + esc(d.t) + '"><img loading="lazy" src="' + d.img + '-mini.jpg" alt="Prévia de ' + esc(d.t) + '"></button>' : '') + '<p>' + esc(d.d) + '</p>' +
+          (d.img ? '<button type="button" class="btn primario doc-ver" data-img="' + d.img + '">' + esc(d.botao || 'Ver documento') + '</button>' : d.pdf ? '<a class="btn primario" target="_blank" rel="noopener" href="' + esc(d.pdf) + '">Abrir PDF</a>' : '<span class="btn off">Documento em breve</span>') + '</article>';
         docsUl.appendChild(li);
       });
     }
+    docsUl.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-img]'); if (!b) return;
+      var tit = b.closest('.doc').querySelector('h3').textContent;
+      abreLista([{ src: b.dataset.img + '.jpg', legenda: tit }], 0);
+    });
     document.getElementById('filtroDocs').addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       this.querySelectorAll('button').forEach(function (o) { o.classList.toggle('on', o === b); });
