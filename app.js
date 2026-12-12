@@ -368,10 +368,11 @@
   var VIDEOS = [];
   // Documentos: { t:'Título', d:'Descrição', ano:'2017', cat:'rec'|'inst'|'cont', pdf:'docs/arquivo.pdf' (vazio = em breve) }
   var DOCS = [
-    { t:'Utilidade Pública Municipal', d:'Lei nº 798/2017', ano:'2017', cat:'rec', pdf:'' },
+    { t:'Utilidade Pública Municipal', d:'Lei nº 798/2017, de 3 de abril de 2017. Reconhece a associação como de utilidade pública no município.', ano:'2017', cat:'rec', pdf:'', img:'img/docs/lei-798', botao:'Ver documento' },
     { t:'Utilidade Pública Estadual', d:'Lei nº 8.647, de 11 de abril de 2025. Publicada no Diário Oficial do Estado do Piauí.', ano:'2025', cat:'rec', pdf:'', img:'img/docs/lei-8647', botao:'Ver documento' },
     { t:'Ponto de Cultura (Ministério da Cultura)', d:'Certificado pelo Ministério da Cultura, ID 2426783. Certificação em 03/12/2025.', ano:'2025', cat:'rec', pdf:'', img:'img/docs/certificado', botao:'Ver certificado' },
     { t:'Ponto de Cultura (Secult-PI)', d:'Reconhecimento estadual, por edital', ano:'2025', cat:'rec', pdf:'' },
+    { t:'Uso de espaços escolares', d:'Lei nº 1110/2021, de 20 de outubro de 2021. Permite que quadrilhas juninas e grupos culturais usem prédios da rede municipal de ensino.', ano:'2021', cat:'inst', pdf:'', img:'img/docs/lei-1110', pags:['img/docs/lei-1110-1.jpg','img/docs/lei-1110-2.jpg'], botao:'Ver lei (2 páginas)' },
     { t:'Estatuto social', d:'As regras da associação.', ano:'', cat:'inst', pdf:'', vaga:true },
     { t:'Documentos de fundação', d:'Registro da formalização, em 30 de abril de 2009.', ano:'2009', cat:'inst', pdf:'', vaga:true },
     { t:'CNPJ e certidões', d:'Situação cadastral e certidões em dia.', ano:'', cat:'inst', pdf:'', vaga:true },
@@ -516,7 +517,9 @@
     docsUl.addEventListener('click', function (e) {
       var b = e.target.closest('[data-img]'); if (!b) return;
       var tit = b.closest('.doc').querySelector('h3').textContent;
-      abreLista([{ src: b.dataset.img + '.jpg', legenda: tit }], 0);
+      var d = DOCS.filter(function (x) { return x.img === b.dataset.img; })[0];
+      var pg = d && d.pags ? d.pags : [b.dataset.img + '.jpg'];
+      abreLista(pg.map(function (s, i) { return { src: s, legenda: tit + (pg.length > 1 ? ', página ' + (i + 1) + ' de ' + pg.length : '') }; }), 0);
     });
     document.getElementById('filtroDocs').addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
