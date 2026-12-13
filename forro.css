@@ -1,0 +1,15 @@
+/* Dia Nacional do Forró. Carregado só no dia 13/12/2026 (ver script no <head> do index.html). */
+.forro-bandeirinhas{position:fixed;left:0;right:0;top:0;height:16px;z-index:36;pointer-events:none;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='16' viewBox='0 0 140 16'><path d='M0 0h25l-12 15z' fill='%23F28B30'/><path d='M28 0h25l-12 15z' fill='%23F2B632'/><path d='M56 0h25l-12 15z' fill='%230069A3'/><path d='M84 0h25l-12 15z' fill='%23C8532B'/><path d='M112 0h25l-12 15z' fill='%232E7D4F'/><path d='M0 .5h140' stroke='%2306223b' stroke-width='1'/></svg>") repeat-x 0 0/140px 16px}
+.forro-faixa{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));translate:-50% 0;z-index:60;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px);background:var(--noite);color:var(--creme);border:3px solid var(--amarelo);border-radius:18px;padding:10px 12px 10px 18px;box-shadow:0 8px 24px rgba(6,34,59,.35);font-size:.9rem;line-height:1.3;animation:forroSobe .6s .6s both}
+.forro-faixa span{min-width:0}
+.forro-faixa b{display:block;color:var(--amarelo);font-weight:800;font-size:1rem}
+.forro-faixa button{flex:0 0 auto;border:0;background:var(--amarelo);color:var(--noite);width:30px;height:30px;border-radius:50%;font:800 1.1rem var(--titulo);cursor:pointer}
+@keyframes forroSobe{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+/* estampa de cordel nos títulos e fitinha de bandeirinhas embaixo */
+.forro .sec-cab h2,.forro .proj-titulo{text-shadow:3px 3px 0 var(--amarelo)}
+.forro .sec-cab::after{content:"";display:block;width:140px;height:16px;margin:18px auto 0;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='16' viewBox='0 0 140 16'><path d='M0 0h25l-12 15z' fill='%23F28B30'/><path d='M28 0h25l-12 15z' fill='%23F2B632'/><path d='M56 0h25l-12 15z' fill='%230069A3'/><path d='M84 0h25l-12 15z' fill='%23C8532B'/><path d='M112 0h25l-12 15z' fill='%232E7D4F'/><path d='M0 .5h140' stroke='%2306223b' stroke-width='1'/></svg>") repeat-x 0 0/140px 16px}
+/* fundo de arraial: bolinhas bem leves nas seções */
+.forro .sec{background-image:radial-gradient(rgba(242,139,48,.16) 2px,transparent 2.5px),radial-gradient(rgba(0,105,163,.1) 2px,transparent 2.5px);background-size:34px 34px;background-position:0 0,17px 17px}
+/* cartões com borda de fita */
+.forro .doc,.forro .oficina,.forro .destaque{outline:2px dashed rgba(6,34,59,.28);outline-offset:-8px}
+@media (prefers-reduced-motion:reduce){.forro-faixa{animation:none}}

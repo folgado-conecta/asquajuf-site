@@ -5,6 +5,7 @@
   var body = document.body, root = document.documentElement;
   root.classList.add('js');
   var reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FORRO = document.documentElement.classList.contains('forro');
   var CORES = ['#F28B30', '#F2B632', '#0069A3', '#C8532B', '#2E7D4F', '#FFF6E6'];
 
   /* ---------- linha do tempo da abertura ---------- */
@@ -34,6 +35,15 @@
     });
   });
 
+  /* Dia Nacional do Forró (13/12): faixa de homenagem, só aparece enquanto a classe .forro existir */
+  if (FORRO) {
+    var fx = document.createElement('div'); fx.className = 'forro-faixa'; fx.setAttribute('role', 'note');
+    fx.innerHTML = '<span><b>13 de dezembro, Dia Nacional do Forró</b> Viva Luiz Gonzaga, o Rei do Baião!</span><button type="button" aria-label="Fechar aviso">×</button>';
+    fx.querySelector('button').onclick = function () { fx.remove(); };
+    document.body.appendChild(fx);
+    var gl = document.createElement('div'); gl.className = 'forro-bandeirinhas'; gl.setAttribute('aria-hidden', 'true'); document.body.appendChild(gl);
+  }
+
   /* ---------- confete de formas geométricas ---------- */
   var cv = document.getElementById('confete'), c = cv.getContext('2d'), W, H, pecas = [], rodando = false;
   function tamanho() { var d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); }
@@ -42,7 +52,7 @@
     if (reduz) return;
     for (var i = 0; i < n; i++) {
       var a = Math.random() * Math.PI * 2, v = 2 + Math.random() * 5;
-      pecas.push({ x: px, y: py, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2, r: Math.random() * 6, vr: (Math.random() - .5) * .3, t: 6 + Math.random() * 8, f: (Math.random() * 3) | 0, cor: CORES[(Math.random() * 5) | 0], vida: 1 });
+      pecas.push({ x: px, y: py, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2, r: Math.random() * 6, vr: (Math.random() - .5) * .3, t: 6 + Math.random() * 8, f: FORRO && Math.random() < .7 ? 3 : (Math.random() * 3) | 0, cor: CORES[(Math.random() * 5) | 0], vida: 1 });
     }
     if (!rodando) { rodando = true; requestAnimationFrame(quadro); }
   }
@@ -53,6 +63,7 @@
       if (p.vida <= 0) return false;
       c.save(); c.translate(p.x, p.y); c.rotate(p.r); c.globalAlpha = Math.min(1, p.vida * 1.6); c.fillStyle = p.cor; c.beginPath();
       if (p.f === 0) c.rect(-p.t / 2, -p.t / 2, p.t, p.t);
+      else if (p.f === 3) { c.moveTo(-p.t / 2, -p.t / 2); c.lineTo(p.t / 2, -p.t / 2); c.lineTo(0, p.t * .7); c.closePath(); }
       else if (p.f === 1) { c.moveTo(0, -p.t / 2); c.lineTo(p.t / 2, p.t / 2); c.lineTo(-p.t / 2, p.t / 2); c.closePath(); }
       else c.arc(0, 0, p.t / 2, 0, Math.PI);
       c.fill(); c.restore(); return true;
