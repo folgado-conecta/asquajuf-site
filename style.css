@@ -571,3 +571,7 @@ a.apoiador:hover{transform:translateY(-5px) rotate(-1deg)}
 .dest-acoes[hidden],.dest-fotos[hidden],.dest-site[hidden]{display:none}
 .carta-tag:empty{display:none}
 .carta-tag{display:inline-block;align-self:flex-start;background:var(--noite);color:var(--creme);font:800 .72rem var(--titulo);text-transform:uppercase;letter-spacing:.06em;padding:5px 10px;border-radius:99px;margin-top:8px}
+.dest-corpo{min-width:0}
+.dest-prog{display:block;width:100%;box-sizing:border-box;align-self:stretch;min-width:0}
+.dest-prog::details-content{display:block;width:100%}
+.dest-prog ol{width:100%}
