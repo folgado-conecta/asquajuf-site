@@ -550,3 +550,24 @@ a.apoiador:hover{transform:translateY(-5px) rotate(-1deg)}
 .doc-img{border:0;padding:0;background:#f3efe6;border-radius:12px;overflow:hidden;cursor:zoom-in;height:150px;line-height:0}
 .doc-img img{width:100%;height:100%;object-fit:cover;object-position:top}
 .doc .doc-ver{cursor:pointer}
+
+/* programação do evento em destaque */
+.dest-site{align-self:flex-start;background:rgba(255,246,230,.16);border:1.5px solid var(--amarelo);color:var(--creme);border-radius:99px;padding:6px 14px;font-weight:600;font-size:.9rem}
+.dest-prog{background:rgba(255,246,230,.1);border-radius:16px;padding:4px 16px}
+.dest-prog summary{cursor:pointer;font-weight:800;padding:10px 0;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dest-prog summary::-webkit-details-marker{display:none}
+.dest-prog summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--amarelo)}
+.dest-prog[open] summary::after{content:"−"}
+.dest-prog ol{list-style:none;counter-reset:p;display:flex;flex-direction:column;gap:10px;padding:2px 0 14px}
+.dest-prog li{counter-increment:p;position:relative;padding-left:40px;line-height:1.35;min-height:28px}
+.dest-prog li::before{content:counter(p);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.85rem;background:var(--c,var(--amarelo));color:var(--noite)}
+.dest-prog li:nth-child(1)::before{--c:#F28B30}.dest-prog li:nth-child(2)::before{--c:#F2B632}.dest-prog li:nth-child(3)::before{--c:#4FB0E8}.dest-prog li:nth-child(4)::before{--c:#2E7D4F;color:#fff}
+.dest-prog li b{display:block}
+.dest-fotos{display:flex;flex-direction:column;gap:10px}
+.dest-fotos p{font-weight:800}
+.dest-fotos ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dest-fotos li{aspect-ratio:1;border:2px dashed rgba(255,246,230,.5);border-radius:14px;display:grid;place-items:center;font-size:.8rem;opacity:.85}
+.dest-fotos .btn{align-self:flex-start}
+.dest-acoes[hidden],.dest-fotos[hidden],.dest-site[hidden]{display:none}
+.carta-tag:empty{display:none}
+.carta-tag{display:inline-block;align-self:flex-start;background:var(--noite);color:var(--creme);font:800 .72rem var(--titulo);text-transform:uppercase;letter-spacing:.06em;padding:5px 10px;border-radius:99px;margin-top:8px}

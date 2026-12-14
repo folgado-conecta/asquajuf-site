@@ -351,11 +351,26 @@
   /* --- projetos: contagem do evento em destaque e cartas que viram --- */
   var dst = document.getElementById('destaque');
   if (dst) {
-    var dq = document.getElementById('destFalta'), alvo = new Date(dst.dataset.data), agora = new Date();
-    var d0 = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate()), d1 = new Date(alvo.getFullYear(), alvo.getMonth(), alvo.getDate());
-    var dd = Math.round((d1 - d0) / 86400000);
-    dq.textContent = dd < 0 ? 'Já aconteceu. Obrigado a quem veio!' : dd === 0 ? 'É hoje! Te esperamos.' : dd === 1 ? 'É amanhã!' : 'Faltam ' + dd + ' dias';
-    if (dd < 0) { var sp = dst.querySelector('.selo-prox'); if (sp) sp.textContent = 'Último evento'; }
+    var dq = document.getElementById('destFalta'), alvo = new Date(dst.dataset.data).getTime(), agora = Date.now();
+    var BR = 3 * 3600000; // horário de Brasília (UTC-3)
+    var dia = function (t) { return Math.floor((t - BR) / 864e5); };
+    var dd = dia(alvo) - dia(agora), sp = dst.querySelector('.selo-prox'), tag = document.getElementById('docTag');
+    var fotos = document.getElementById('destFotos'), prog = document.getElementById('destProg'), pos = dd < 0;
+    if (dd > 1) dq.textContent = 'Faltam ' + dd + ' dias';
+    else if (dd === 1) dq.textContent = 'É amanhã!';
+    else if (dd === 0) {
+      dq.textContent = agora < alvo ? 'É hoje, às 19h!' : 'Está rolando agora!';
+      document.getElementById('destSite').hidden = false;
+      if (sp) sp.textContent = 'Hoje';
+    } else {
+      dq.textContent = 'Foi lindo! Veja como foi';
+      if (sp) sp.textContent = 'Evento realizado';
+      dst.querySelector('.dest-acoes').hidden = true;
+      fotos.hidden = false;
+      prog.querySelector('summary').textContent = 'O que rolou na programação';
+    }
+    if (tag) tag.textContent = pos ? 'Documentário lançado em 15 de dezembro' : dd === 0 ? 'Estreia hoje, às 19h' : 'Documentário estreia dia 15';
+    if (window.matchMedia('(min-width:701px)').matches) prog.open = true;
   }
   document.querySelectorAll('button.carta').forEach(function (c) {
     c.addEventListener('click', function () { c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true'); });

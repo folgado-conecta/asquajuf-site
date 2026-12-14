@@ -263,6 +263,21 @@
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" fill="currentColor"/></svg>Espaço Cultura Christino Castro</li>
         </ul>
         <p class="dest-falta" id="destFalta" aria-live="polite"></p>
+        <p class="dest-site" id="destSite" hidden>Este site também estreia hoje. Você já está nele!</p>
+        <details class="dest-prog" id="destProg">
+          <summary>Ver programação</summary>
+          <ol>
+            <li><b>Atrações artísticas</b></li>
+            <li><b>Lançamento do documentário</b> “Memórias do São João - O ontem e o hoje das quadrilhas juninas de Floriano”</li>
+            <li><b>Lançamento do site da ASQUAJUF</b></li>
+            <li><b>Apresentação do projeto</b> Estação Criativa</li>
+          </ol>
+        </details>
+        <div class="dest-fotos" id="destFotos" hidden>
+          <p>Fotos do evento</p>
+          <ul><li>Em breve</li><li>Em breve</li><li>Em breve</li></ul>
+          <a class="btn claro" href="#memoria">Ver a Memória</a>
+        </div>
         <div class="dest-acoes">
           <a class="btn primario claro" id="agendar" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Lan%C3%A7amento%20da%20Esta%C3%A7%C3%A3o%20Criativa%20-%20ASQUAJUF&amp;dates=20261215T220000Z/20261216T000000Z&amp;location=Espa%C3%A7o%20Cultura%20Christino%20Castro%2C%20Floriano%20-%20PI">Salvar na agenda</a>
           <a class="btn claro" target="_blank" rel="noopener" href="https://wa.me/5586995606327?text=Vou%20no%20lan%C3%A7amento%20da%20Esta%C3%A7%C3%A3o%20Criativa%20dia%2015%20de%20dezembro!%20Vim%20pelo%20site%20da%20ASQUAJUF.">Vou! Avisar no WhatsApp</a>
@@ -281,7 +296,7 @@
     <ul class="cartas">
       <li class="reveal">
         <button type="button" class="carta" style="--c:#F28B30;--tx:#06223b" aria-pressed="false">
-          <span class="face frente"><small>Projeto</small><b>Memórias do São João</b><i aria-hidden="true">↻</i></span>
+          <span class="face frente"><small>Projeto</small><b>Memórias do São João</b><span class="carta-tag" id="docTag"></span><i aria-hidden="true">↻</i></span>
           <span class="face verso"><small>Memórias do São João</small><em>Espaço aberto</em><span>Aqui entra a história do projeto, quando acontece e quem participa.</span></span>
         </button>
       </li>
