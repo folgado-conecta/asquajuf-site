@@ -411,8 +411,7 @@
     { nome:'PNAB', sub:'Recursos da Estação Criativa', cor:'#C8532B' },
     { nome:'Cultura Viva', sub:'Recursos da Estação Criativa', cor:'#F28B30', tx:'#06223b' },
     { nome:'Secult-PI', sub:'Recursos da Estação Criativa', cor:'#06384f' },
-    { nome:'Prefeitura de Floriano', sub:'Apoio', cor:'#2E7D4F', logo:'img/apoio/prefeitura-floriano.png', alto:true },
-    { nome:'Secretaria de Cultura de Floriano', sub:'Apoio', cor:'#C8532B' }
+    { nome:'Prefeitura de Floriano', sub:'Secretaria de Cultura de Floriano', cor:'#2E7D4F', logo:'img/apoio/prefeitura-floriano.png', alto:true }
   ];
 
   function esc(t) { var d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML; }
