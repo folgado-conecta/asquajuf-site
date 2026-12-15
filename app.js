@@ -412,7 +412,8 @@
     { nome:'Cultura Viva', sub:'Recursos da Estação Criativa', cor:'#F28B30', tx:'#06223b' },
     { nome:'Secult-PI', sub:'Recursos da Estação Criativa', cor:'#06384f' },
     { nome:'Prefeitura de Floriano', sub:'Prefeitura de Floriano', cor:'#2E7D4F', logo:'img/apoio/prefeitura-floriano.png', alto:true },
-    { nome:'Secretaria de Cultura de Floriano', sub:'Apoio', cor:'#C8532B', logo:'img/apoio/prefeitura-floriano.png', par:true }
+    { nome:'Secretaria de Cultura de Floriano', sub:'Apoio', cor:'#C8532B', logo:'img/apoio/prefeitura-floriano.png', par:true },
+    { nome:'Vereador Marcony Alisson, Presidente da Câmara Municipal de Floriano', sub:'Apoio', cor:'#F2B632', tx:'#06223b', logo:'img/apoio/vereador-marcony.png', largo:true }
   ];
 
   function esc(t) { var d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML; }
@@ -563,7 +564,7 @@
     APOIO.forEach(function (a) {
       var li = document.createElement('li'), tag = a.site ? 'a' : 'div';
       li.innerHTML = '<' + tag + ' class="apoiador" style="--c:' + (a.cor || '#0069A3') + ';--tx:' + (a.tx || '#FFF6E6') + '"' + (a.site ? ' target="_blank" rel="noopener" href="' + esc(a.site) + '"' : '') + '>' +
-        (a.par ? '<span class="par"><img src="' + esc(a.logo) + '" alt="Prefeitura de Floriano"><i aria-hidden="true"></i><b>' + esc(a.nome) + '</b></span>' : a.logo ? '<img' + (a.alto ? ' class="alto"' : '') + ' src="' + esc(a.logo) + '" alt="' + esc(a.nome) + '">' : '<b>' + esc(a.nome) + '</b>') + '<small>' + esc(a.sub) + '</small></' + tag + '>';
+        (a.par ? '<span class="par"><img src="' + esc(a.logo) + '" alt="Prefeitura de Floriano"><i aria-hidden="true"></i><b>' + esc(a.nome) + '</b></span>' : a.logo ? '<img' + (a.alto ? ' class="alto"' : a.largo ? ' class="largo"' : '') + ' src="' + esc(a.logo) + '" alt="' + esc(a.nome) + '">' : '<b>' + esc(a.nome) + '</b>') + '<small>' + esc(a.sub) + '</small></' + tag + '>';
       apUl.appendChild(li);
     });
     var v = document.createElement('li');
