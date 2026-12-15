@@ -575,3 +575,5 @@ a.apoiador:hover{transform:translateY(-5px) rotate(-1deg)}
 .dest-prog{display:block;width:100%;box-sizing:border-box;align-self:stretch;min-width:0}
 .dest-prog::details-content{display:block;width:100%}
 .dest-prog ol{width:100%}
+
+.apoiador img.alto{max-height:120px;width:auto}

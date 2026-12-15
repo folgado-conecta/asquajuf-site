@@ -410,7 +410,9 @@
     { nome:'Grupo Equatorial', sub:'Patrocínio da Estação Criativa', cor:'#2E7D4F' },
     { nome:'PNAB', sub:'Recursos da Estação Criativa', cor:'#C8532B' },
     { nome:'Cultura Viva', sub:'Recursos da Estação Criativa', cor:'#F28B30', tx:'#06223b' },
-    { nome:'Secult-PI', sub:'Recursos da Estação Criativa', cor:'#06384f' }
+    { nome:'Secult-PI', sub:'Recursos da Estação Criativa', cor:'#06384f' },
+    { nome:'Prefeitura de Floriano', sub:'Apoio', cor:'#2E7D4F', logo:'img/apoio/prefeitura-floriano.png', alto:true },
+    { nome:'Secretaria de Cultura de Floriano', sub:'Apoio', cor:'#C8532B' }
   ];
 
   function esc(t) { var d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML; }
@@ -561,7 +563,7 @@
     APOIO.forEach(function (a) {
       var li = document.createElement('li'), tag = a.site ? 'a' : 'div';
       li.innerHTML = '<' + tag + ' class="apoiador" style="--c:' + (a.cor || '#0069A3') + ';--tx:' + (a.tx || '#FFF6E6') + '"' + (a.site ? ' target="_blank" rel="noopener" href="' + esc(a.site) + '"' : '') + '>' +
-        (a.logo ? '<img src="' + esc(a.logo) + '" alt="' + esc(a.nome) + '">' : '<b>' + esc(a.nome) + '</b>') + '<small>' + esc(a.sub) + '</small></' + tag + '>';
+        (a.logo ? '<img' + (a.alto ? ' class="alto"' : '') + ' src="' + esc(a.logo) + '" alt="' + esc(a.nome) + '">' : '<b>' + esc(a.nome) + '</b>') + '<small>' + esc(a.sub) + '</small></' + tag + '>';
       apUl.appendChild(li);
     });
     var v = document.createElement('li');
