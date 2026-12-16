@@ -81,9 +81,7 @@
   /* ---------- anos e contagem regressiva ---------- */
   document.getElementById('anos').textContent = new Date().getFullYear() - 2009;
   var ev = document.getElementById('evento'), falta = document.getElementById('falta');
-  var quando = new Date(ev.dataset.data), hoje = new Date();
-  var d0 = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()), d1 = new Date(quando.getFullYear(), quando.getMonth(), quando.getDate());
-  var dias = Math.round((d1 - d0) / 864e5);
+  var dias = diaBR(new Date(ev.dataset.data).getTime()) - diaBR(Date.now());
   if (dias < 0) ev.style.display = 'none';
   else falta.textContent = dias === 0 ? 'É hoje!' : dias === 1 ? 'Falta 1 dia' : 'Faltam ' + dias + ' dias';
 
@@ -351,6 +349,8 @@
   /* --- Como foi: vídeo e fotos de cada evento da Estação Criativa ---
      Pra abrir um evento novo: ponha as fotos em img/estacao/<evento>/ (grande e -mini), crie o item em EVENTOS
      e, nas oficinas, use o mesmo id no campo id de OFICINAS. O botão "Ver como foi" aparece sozinho. */
+  // Dia do calendário em Brasília (UTC-3). Use SEMPRE isto pra comparar datas, nunca horas arredondadas.
+  function diaBR(t) { return Math.floor((t - 3 * 3600000) / 864e5); }
   var CRED_FOTOS = 'Fotos: Moisés Lucas';
   var VIDEO_ABERTURA = { titulo: 'Abertura da Estação Criativa', sub: '15 de dezembro · 1min52', arquivo: 'video/abertura-estacao-criativa.mp4', capa: 'img/estacao/abertura/capa-video.jpg' };
   var FOTOS_ABERTURA = [
@@ -426,7 +426,7 @@
   if (dst) {
     var dq = document.getElementById('destFalta'), alvo = new Date(dst.dataset.data).getTime(), agora = Date.now();
     var BR = 3 * 3600000; // horário de Brasília (UTC-3)
-    var dia = function (t) { return Math.floor((t - BR) / 864e5); };
+    var dia = diaBR;
     var dd = dia(alvo) - dia(agora), sp = dst.querySelector('.selo-prox'), tag = document.getElementById('docTag');
     var fotos = document.getElementById('destFotos'), prog = document.getElementById('destProg'), pos = dd < 0;
     if (dd > 1) dq.textContent = 'Faltam ' + dd + ' dias';
@@ -440,7 +440,7 @@
       if (sp) sp.textContent = 'Evento realizado';
       dst.querySelector('.dest-acoes').hidden = true;
       fotos.hidden = false;
-      prog.querySelector('summary').textContent = 'O que rolou na programação';
+      document.getElementById('destProgTit').textContent = 'Programação do dia';
       var ev = EVENTOS.lancamento;
       if (ev && ev.fotos.length) {
         var fu = fotos.querySelector('ul'), vr = document.getElementById('destVer'), ps = [0, 10, ev.fotos.length - 1];
@@ -456,7 +456,10 @@
       }
     }
     if (tag) tag.textContent = pos ? 'Documentário lançado em 15 de dezembro' : dd === 0 ? 'Estreia hoje, às 19h' : 'Documentário estreia dia 15';
-    if (window.matchMedia('(min-width:701px)').matches) prog.open = true;
+    var pbt = document.getElementById('destProgBt'), plista = document.getElementById('destProgLista');
+    function progAbre(v) { plista.hidden = !v; pbt.setAttribute('aria-expanded', v ? 'true' : 'false'); pbt.querySelector('i').textContent = v ? '−' : '+'; }
+    pbt.onclick = function () { progAbre(plista.hidden); };
+    progAbre(window.matchMedia('(min-width:701px)').matches);
   }
   document.querySelectorAll('button.carta').forEach(function (c) {
     c.addEventListener('click', function () { c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true'); });
@@ -544,23 +547,22 @@
   var ofUl = document.getElementById('oficinas');
   if (ofUl) {
     var agora = Date.now(), proxima = -1;
-    OFICINAS.forEach(function (o, i) { if (proxima < 0 && new Date(o.data).getTime() > agora) proxima = i; });
+    OFICINAS.forEach(function (o, i) { if (proxima < 0 && diaBR(new Date(o.data).getTime()) >= diaBR(agora)) proxima = i; });
     var cartazes = OFICINAS.map(function (o) { return { src: o.img + '.jpg', legenda: 'Oficina ' + o.nome + ', ' + o.quando }; });
     OFICINAS.forEach(function (o, i) {
-      var t = new Date(o.data).getTime(), faz = '';
-      if (t <= agora) faz = 'Já aconteceu';
-      else if (i === proxima) {
-        var d = Math.ceil((t - agora) / 864e5);
-        faz = d <= 1 ? 'É amanhã' : 'Faltam ' + d + ' dias';
-      }
+      var t = new Date(o.data).getTime(), faz = '', dd = diaBR(t) - diaBR(agora), hora = (o.quando.split('às ')[1] || '').trim();
+      if (dd < 0) faz = 'Já aconteceu';
+      else if (dd === 0) faz = agora < t ? 'É hoje, às ' + hora : 'Está rolando hoje';
+      else if (dd === 1) faz = 'É amanhã';
+      else if (i === proxima) faz = 'Faltam ' + dd + ' dias';
       var li = document.createElement('li');
       li.className = 'reveal vi';
-      li.innerHTML = '<article class="oficina' + (t <= agora ? ' passou' : '') + '" style="--c:' + o.cor + '">' +
+      li.innerHTML = '<article class="oficina' + (dd < 0 ? ' passou' : '') + '" style="--c:' + o.cor + '">' +
         '<button type="button" class="of-img" data-i="' + i + '" aria-label="Ampliar cartaz da oficina ' + esc(o.nome) + '"><img loading="lazy" width="360" height="360" src="' + o.img + '-mini.jpg" alt="Cartaz da oficina ' + esc(o.nome) + '"></button>' +
         '<div class="of-corpo">' + (faz ? '<p class="of-falta' + (i === proxima ? ' prox' : '') + '">' + faz + '</p>' : '') +
         '<h4>' + esc(o.nome) + '</h4>' + (o.tema ? '<p class="of-tema">' + esc(o.tema) + '</p>' : '') +
         '<p class="of-info">' + esc(o.quando) + '<br>' + esc(o.quem) + '</p>' +
-        (t > agora ? '<a class="btn primario" target="_blank" rel="noopener" href="https://wa.me/5586995606327?text=' + encodeURIComponent('Quero participar da oficina ' + o.nome + '! Vim pelo site da ASQUAJUF.') + '">Quero participar</a>' : '') +
+        (dd >= 0 ? '<a class="btn primario" target="_blank" rel="noopener" href="https://wa.me/5586995606327?text=' + encodeURIComponent('Quero participar da oficina ' + o.nome + '! Vim pelo site da ASQUAJUF.') + '">Quero participar</a>' : '') +
         (EVENTOS[o.id] ? '<button type="button" class="btn verfoi" data-ev="' + o.id + '">Ver como foi</button>' : '') +
         '</div></article>';
       ofUl.appendChild(li);
