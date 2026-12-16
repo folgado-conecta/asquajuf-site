@@ -250,7 +250,7 @@
     <header class="sec-cab reveal">
       <p class="eyebrow">Projetos e agenda</p>
       <h2>O que a gente está fazendo</h2>
-      <p class="sub">Um evento chegando e projetos que andam o ano inteiro.</p>
+      <p class="sub">A agenda e os projetos da ASQUAJUF.</p>
     </header>
 
     <article class="destaque reveal" id="destaque" data-data="2026-12-15T19:00:00-03:00">
@@ -289,11 +289,17 @@
     <h3 class="proj-titulo reveal">Oficinas</h3>
     <p class="proj-dica reveal">No Espaço Cultural Christino Castro. Toque no cartaz pra ampliar.</p>
     <ul class="oficinas" id="oficinas"></ul>
+    <p class="sem-agenda reveal" id="semAgenda" hidden><b>Fique de olho: vem mais por aí.</b> <a target="_blank" rel="noopener" href="https://wa.me/5586995606327?text=Quero%20saber%20dos%20pr%C3%B3ximos%20eventos%20da%20ASQUAJUF.%20Vim%20pelo%20site.">Avisar no WhatsApp</a></p>
 
-    <h3 class="proj-titulo reveal">Projetos que andam o ano inteiro</h3>
-    <p class="proj-dica reveal">Toque no card pra virar.</p>
+    <h3 class="proj-titulo reveal">Projetos</h3>
+    <p class="proj-dica reveal">Toque no card pra abrir ou virar.</p>
 
     <ul class="cartas">
+      <li class="reveal">
+        <button type="button" class="carta abre" id="cartaEC" style="--c:#0069A3" aria-haspopup="dialog">
+          <span class="face frente"><small>Projeto</small><b>Estação Criativa</b><span class="carta-tag" id="ecTag"></span><i aria-hidden="true">→</i></span>
+        </button>
+      </li>
       <li class="reveal">
         <button type="button" class="carta" style="--c:#F28B30;--tx:#06223b" aria-pressed="false">
           <span class="face frente"><small>Projeto</small><b>Memórias do São João</b><span class="carta-tag" id="docTag"></span><i aria-hidden="true">↻</i></span>
@@ -560,6 +566,15 @@
 </footer>
 </main>
 
+<div class="comofoi projmodal" id="projModal" hidden role="dialog" aria-modal="true" aria-labelledby="pjTitulo">
+  <div class="cf-caixa">
+    <button type="button" class="cf-x" id="pjFechar" aria-label="Fechar">×</button>
+    <p class="cf-data" id="pjStatus"></p>
+    <h3 id="pjTitulo">Estação Criativa</h3>
+    <p class="cf-texto">Cada card é um encontro do projeto. Toque nos que já aconteceram pra ver como foi.</p>
+    <ul class="pj-lista" id="pjLista"></ul>
+  </div>
+</div>
 <div class="comofoi" id="comoFoi" hidden role="dialog" aria-modal="true" aria-labelledby="cfTitulo">
   <div class="cf-caixa">
     <button type="button" class="cf-x" id="cfFechar" aria-label="Fechar">×</button>

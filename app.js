@@ -390,7 +390,8 @@
       var pr = vd.play(); if (pr && pr.catch) pr.catch(function () {});
     };
   }
-  var cfAberto = false;
+  var cfAberto = false, pjAberto = false;
+  function travaRolagem() { var lbx = document.getElementById('lightbox'); document.body.style.overflow = (cfAberto || pjAberto || (lbx && !lbx.hidden)) ? 'hidden' : ''; }
   function abreComoFoi(id) {
     var e = EVENTOS[id], m = document.getElementById('comoFoi'); if (!e || !m) return;
     document.getElementById('cfData').textContent = e.quando || '';
@@ -408,12 +409,12 @@
     });
     ul.onclick = function (ev) { var b = ev.target.closest('button[data-i]'); if (b) abreLista(lista, +b.dataset.i); };
     document.getElementById('cfCredito').textContent = e.credito || '';
-    m.hidden = false; cfAberto = true; document.body.style.overflow = 'hidden'; m.scrollTop = 0;
+    m.hidden = false; cfAberto = true; travaRolagem(); m.scrollTop = 0;
     document.getElementById('cfFechar').focus();
   }
   function fechaComoFoi() {
     var m = document.getElementById('comoFoi'); if (!m) return;
-    m.hidden = true; cfAberto = false; document.getElementById('cfVideo').innerHTML = ''; document.body.style.overflow = '';
+    m.hidden = true; cfAberto = false; document.getElementById('cfVideo').innerHTML = ''; travaRolagem();
   }
   (function () {
     var m = document.getElementById('comoFoi'); if (!m) return;
@@ -437,14 +438,14 @@
       if (sp) sp.textContent = 'Hoje';
     } else {
       dq.textContent = 'Foi lindo! Veja como foi';
-      if (sp) sp.textContent = 'Evento realizado';
+      if (sp) sp.textContent = 'Já aconteceu';
       dst.querySelector('.dest-acoes').hidden = true;
-      fotos.hidden = false;
+      dst.classList.add('passado');
       document.getElementById('destProgTit').textContent = 'Programação do dia';
       var ev = EVENTOS.lancamento;
       if (ev && ev.fotos.length) {
         var fu = fotos.querySelector('ul'), vr = document.getElementById('destVer'), ps = [0, 10, ev.fotos.length - 1];
-        fu.innerHTML = ''; fotos.querySelector('p').textContent = 'Fotos e vídeo da abertura';
+        fu.innerHTML = ''; fotos.hidden = false; fotos.querySelector('p').textContent = 'Fotos e vídeo da abertura';
         ps.forEach(function (i) {
           var li = document.createElement('li'); li.className = 'tem';
           li.innerHTML = '<button type="button" aria-label="Ver como foi o lançamento"><img loading="lazy" decoding="async" src="' + esc(ev.fotos[i].mini) + '" alt="' + esc(ev.fotos[i].legenda) + '"></button>';
@@ -461,7 +462,7 @@
     pbt.onclick = function () { progAbre(plista.hidden); };
     progAbre(window.matchMedia('(min-width:701px)').matches);
   }
-  document.querySelectorAll('button.carta').forEach(function (c) {
+  document.querySelectorAll('button.carta:not(.abre)').forEach(function (c) {
     c.addEventListener('click', function () { c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true'); });
   });
 
@@ -526,14 +527,14 @@
     document.getElementById('lbAnt').hidden = document.getElementById('lbProx').hidden = lista.length < 2;
     lb.hidden = false; document.body.style.overflow = 'hidden';
   }
-  function fechaLb() { lb.hidden = true; document.body.style.overflow = cfAberto ? 'hidden' : ''; }
+  function fechaLb() { lb.hidden = true; travaRolagem(); }
   if (lb) {
     document.getElementById('lbFechar').onclick = fechaLb;
     document.getElementById('lbAnt').onclick = function () { abreLista(lbLista, lbPos - 1); };
     document.getElementById('lbProx').onclick = function () { abreLista(lbLista, lbPos + 1); };
     lb.addEventListener('click', function (e) { if (e.target === lb) fechaLb(); });
     document.addEventListener('keydown', function (e) {
-      if (lb.hidden) { if (cfAberto && e.key === 'Escape') fechaComoFoi(); return; }
+      if (lb.hidden) { if (e.key === 'Escape') { if (cfAberto) fechaComoFoi(); else if (pjAberto) fechaProjeto(); } return; }
       if (e.key === 'Escape') fechaLb(); else if (e.key === 'ArrowLeft') abreLista(lbLista, lbPos - 1); else if (e.key === 'ArrowRight') abreLista(lbLista, lbPos + 1);
     });
   }
@@ -567,8 +568,40 @@
         '</div></article>';
       ofUl.appendChild(li);
     });
+    if (proxima < 0) { var sa = document.getElementById('semAgenda'); if (sa) sa.hidden = false; }
     ofUl.addEventListener('click', function (e) { var v = e.target.closest('button.verfoi'); if (v) { abreComoFoi(v.dataset.ev); return; } var b = e.target.closest('button.of-img'); if (b) abreLista(cartazes, +b.dataset.i); });
   }
+
+  /* --- projeto Estação Criativa: cada encontro vira um card; os que aconteceram abrem "Ver como foi" --- */
+  var EC_ENCONTROS = [{ id: 'lancamento', titulo: 'Lançamento da Estação Criativa', data: '2026-12-15T19:00:00-03:00', quando: '15 de dezembro, às 19h' }]
+    .concat(OFICINAS.map(function (o) { return { id: o.id, titulo: 'Oficina de ' + o.nome, data: o.data, quando: o.quando, cor: o.cor }; }));
+  function ecAcabou() { var u = EC_ENCONTROS[EC_ENCONTROS.length - 1]; return diaBR(new Date(u.data).getTime()) < diaBR(Date.now()); }
+  function fechaProjeto() { var m = document.getElementById('projModal'); if (!m) return; m.hidden = true; pjAberto = false; travaRolagem(); }
+  (function () {
+    var m = document.getElementById('projModal'), bt = document.getElementById('cartaEC'); if (!m || !bt) return;
+    var tag = document.getElementById('ecTag'), ul = document.getElementById('pjLista'), st = document.getElementById('pjStatus');
+    function monta() {
+      var hoje = diaBR(Date.now()), fim = ecAcabou();
+      var feitos = EC_ENCONTROS.filter(function (x) { return diaBR(new Date(x.data).getTime()) < hoje; }).length;
+      var txt = fim ? 'Projeto encerrado' : 'Em andamento';
+      if (tag) tag.textContent = txt + ' · ' + feitos + ' de ' + EC_ENCONTROS.length;
+      st.textContent = txt + ' · ' + feitos + ' de ' + EC_ENCONTROS.length + ' encontros';
+      ul.innerHTML = '';
+      EC_ENCONTROS.forEach(function (x) {
+        var t = new Date(x.data).getTime(), dd = diaBR(t) - hoje, tem = !!EVENTOS[x.id];
+        var s = dd < 0 ? 'Já aconteceu' : dd === 0 ? (Date.now() < t ? 'É hoje' : 'Está rolando hoje') : dd === 1 ? 'É amanhã' : 'Em breve';
+        var li = document.createElement('li'); li.className = 'pj-card' + (dd < 0 ? ' feito' : '');
+        li.innerHTML = '<p class="pj-quando">' + esc(x.quando) + '</p><h4>' + esc(x.titulo) + '</h4><p class="pj-st">' + s + '</p>' +
+          (dd < 0 ? (tem ? '<button type="button" class="btn primario" data-ev="' + x.id + '">Ver como foi</button>' : '<p class="pj-vazio">Fotos e vídeos em breve.</p>') : '');
+        ul.appendChild(li);
+      });
+    }
+    monta();
+    bt.onclick = function () { monta(); m.hidden = false; pjAberto = true; travaRolagem(); m.scrollTop = 0; document.getElementById('pjFechar').focus(); };
+    document.getElementById('pjFechar').onclick = fechaProjeto;
+    m.addEventListener('click', function (e) { if (e.target === m) fechaProjeto(); });
+    ul.addEventListener('click', function (e) { var b = e.target.closest('button[data-ev]'); if (b) abreComoFoi(b.dataset.ev); });
+  })();
 
   /* --- memória: galeria com filtro e foto ampliada --- */
   var gal = document.getElementById('galeria');
