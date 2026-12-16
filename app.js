@@ -359,7 +359,7 @@
     ['03-espaco', 'O espaço da abertura'],
     ['04-fala-1', 'Fala na abertura'],
     ['05-fala-2', 'Fala na abertura'],
-    ['06-fala-3', 'Fala na abertura'],
+    ['06-plateia-brincantes', 'Plateia com brincantes de figurino'],
     ['07-fala-4', 'Fala na abertura'],
     ['08-plateia-1', 'Plateia'],
     ['09-plateia-2', 'Plateia'],
