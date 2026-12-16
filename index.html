@@ -276,7 +276,7 @@
         <div class="dest-fotos" id="destFotos" hidden>
           <p>Fotos do evento</p>
           <ul><li>Em breve</li><li>Em breve</li><li>Em breve</li></ul>
-          <a class="btn claro" href="#memoria">Ver a Memória</a>
+          <a class="btn claro" id="destVer" href="#memoria">Ver a Memória</a>
         </div>
         <div class="dest-acoes">
           <a class="btn primario claro" id="agendar" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Lan%C3%A7amento%20da%20Esta%C3%A7%C3%A3o%20Criativa%20-%20ASQUAJUF&amp;dates=20261215T220000Z/20261216T000000Z&amp;location=Espa%C3%A7o%20Cultura%20Christino%20Castro%2C%20Floriano%20-%20PI">Salvar na agenda</a>
@@ -560,6 +560,21 @@
 </footer>
 </main>
 
+<div class="comofoi" id="comoFoi" hidden role="dialog" aria-modal="true" aria-labelledby="cfTitulo">
+  <div class="cf-caixa">
+    <button type="button" class="cf-x" id="cfFechar" aria-label="Fechar">×</button>
+    <p class="cf-data" id="cfData"></p>
+    <h3 id="cfTitulo"></h3>
+    <p class="cf-texto" id="cfTexto"></p>
+    <div class="cf-corpo" id="cfCorpo">
+      <div class="cf-video" id="cfVideo"></div>
+      <div>
+        <ul class="cf-fotos" id="cfFotos"></ul>
+        <p class="cf-credito" id="cfCredito"></p>
+      </div>
+    </div>
+  </div>
+</div>
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Imagem ampliada">
     <button type="button" class="lb-x" id="lbFechar" aria-label="Fechar">×</button>
     <button type="button" class="lb-s esq" id="lbAnt" aria-label="Anterior">←</button>

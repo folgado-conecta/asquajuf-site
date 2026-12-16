@@ -583,3 +583,41 @@ a.apoiador:hover{transform:translateY(-5px) rotate(-1deg)}
 .apoiador .par i{flex:none;align-self:stretch;width:2px;background:currentColor;opacity:.6;border-radius:2px}
 .apoiador .par b{font-size:1.1rem;text-align:left}
 .apoiador img.largo{max-width:100%;width:100%;max-height:none;height:auto;padding:10px 8px}
+
+/* ===== COMO FOI (janela de fotos e vídeo) ===== */
+.comofoi{position:fixed;inset:0;z-index:80;background:rgba(6,34,59,.72);overflow-y:auto;overscroll-behavior:contain;padding:clamp(10px,3vw,40px)}
+.comofoi[hidden]{display:none}
+.cf-caixa{position:relative;max-width:1040px;margin:0 auto;background:var(--creme);border-radius:28px;padding:clamp(20px,4vw,40px);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.cf-x{position:sticky;float:right;top:0;margin:-6px -6px 0 8px;z-index:3;border:0;border-radius:50%;width:44px;height:44px;background:var(--amarelo);color:var(--noite);font:800 1.5rem var(--titulo);cursor:pointer;box-shadow:0 4px 12px rgba(6,34,59,.25)}
+.cf-data{font-weight:800;color:var(--terracota);text-transform:uppercase;letter-spacing:.08em;font-size:.8rem}
+.cf-caixa h3{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.1;font-weight:800;color:var(--azul);margin:6px 0 10px}
+.cf-texto{max-width:62ch;margin-bottom:20px}
+.cf-corpo{display:grid;gap:22px;grid-template-columns:1fr;align-items:start}
+@media(min-width:860px){.cf-corpo{grid-template-columns:minmax(0,320px) 1fr}.cf-corpo.sem-video{grid-template-columns:1fr}.cf-video{position:sticky;top:12px}}
+.cf-corpo.sem-video .cf-video{display:none}
+.cf-fotos{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cf-fotos button{display:block;width:100%;border:0;padding:0;background:#dfe9ef;border-radius:14px;overflow:hidden;cursor:zoom-in;line-height:0;aspect-ratio:3/2}
+.cf-fotos img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.cf-fotos button:hover img{transform:scale(1.06)}
+.cf-credito{margin-top:12px;font-size:.85rem;opacity:.7}
+/* vídeo vertical: só a capa carrega até tocar no play */
+.vid-box,.cf-video{position:relative;aspect-ratio:9/16;max-height:82vh;width:100%;max-width:340px;margin-inline:auto;border-radius:24px;overflow:hidden;background:#000}
+.cf-video:empty{display:none}
+.vid-box video,.cf-video video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.vid-play{position:absolute;inset:0;border:0;padding:0;cursor:pointer;color:var(--creme);font-family:var(--titulo);text-align:left;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:18px;background:var(--azul-escuro)}
+.vid-play img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vid-play::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(6,34,59,.85))}
+.vid-play .play{position:absolute;left:50%;top:42%;translate:-50% -50%;width:72px;height:72px;border-radius:50%;background:var(--amarelo);color:var(--noite);display:grid;place-items:center;z-index:2;transition:transform .2s;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.vid-play .play svg{width:30px;height:30px;margin-left:4px}
+.vid-play:hover .play{transform:scale(1.1)}
+.vid-play b,.vid-play small{position:relative;z-index:2;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.vid-play b{font-size:1.15rem}
+.videos{justify-content:center}
+.videos li.video-arq{max-width:340px;width:100%;justify-self:center}
+/* botão "Ver como foi" nas oficinas e na janela do evento */
+.oficina .btn.verfoi{background:#fff;color:var(--azul);border:2px solid var(--azul);font-size:.9rem;padding:9px 16px;align-self:flex-start;font-family:var(--titulo);cursor:pointer}
+.dest-fotos li.tem{border:0;padding:0;overflow:hidden;display:block;opacity:1}
+.dest-fotos li.tem button{display:block;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:none;line-height:0}
+.dest-fotos li.tem img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+
+button.btn{font-family:var(--titulo);cursor:pointer}

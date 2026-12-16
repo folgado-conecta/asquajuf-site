@@ -348,6 +348,79 @@
     });
   });
 
+  /* --- Como foi: vídeo e fotos de cada evento da Estação Criativa ---
+     Pra abrir um evento novo: ponha as fotos em img/estacao/<evento>/ (grande e -mini), crie o item em EVENTOS
+     e, nas oficinas, use o mesmo id no campo id de OFICINAS. O botão "Ver como foi" aparece sozinho. */
+  var CRED_FOTOS = 'Fotos: Moisés Lucas';
+  var VIDEO_ABERTURA = { titulo: 'Abertura da Estação Criativa', sub: '15 de dezembro · 1min52', arquivo: 'video/abertura-estacao-criativa.mp4', capa: 'img/estacao/abertura/capa-video.jpg' };
+  var FOTOS_ABERTURA = [
+    ['01-danca', 'Dança na abertura'],
+    ['02-entrada', 'A entrada do espaço'],
+    ['03-espaco', 'O espaço da abertura'],
+    ['04-fala-1', 'Fala na abertura'],
+    ['05-fala-2', 'Fala na abertura'],
+    ['06-fala-3', 'Fala na abertura'],
+    ['07-fala-4', 'Fala na abertura'],
+    ['08-plateia-1', 'Plateia'],
+    ['09-plateia-2', 'Plateia'],
+    ['10-plateia-3', 'Plateia'],
+    ['11-documentario-1', 'Lançamento do documentário'],
+    ['12-documentario-2', 'Lançamento do documentário'],
+    ['13-documentario-3', 'Documentário na tela'],
+    ['14-plateia-4', 'Plateia com a camiseta da Estação Criativa'],
+    ['15-plateia-5', 'Plateia'],
+    ['16-camiseta', 'Camiseta da Estação Criativa'],
+    ['17-todos', 'Foto de todos']
+  ].map(function (f) { return { src: 'img/estacao/abertura/' + f[0] + '.jpg', mini: 'img/estacao/abertura/' + f[0] + '-mini.jpg', legenda: f[1] }; });
+  var EVENTOS = {
+    lancamento: {
+      titulo: 'Lançamento da Estação Criativa', quando: '15 de dezembro de 2026 · Espaço Cultura Christino Castro',
+      texto: 'A abertura da Estação Criativa teve atrações artísticas, o lançamento do documentário “Memórias do São João” e do site da ASQUAJUF, e a apresentação do projeto.',
+      video: VIDEO_ABERTURA, fotos: FOTOS_ABERTURA, credito: CRED_FOTOS
+    }
+  };
+  var PLAY_SVG = '<span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span>';
+  // O vídeo só é baixado quando a pessoa toca no play. Antes disso só a capa (uns 60 KB) aparece.
+  function montaVideo(box, v) {
+    box.innerHTML = '<button type="button" class="vid-play" aria-label="Assistir: ' + esc(v.titulo) + '"><img loading="lazy" decoding="async" width="540" height="960" src="' + esc(v.capa) + '" alt="">' + PLAY_SVG + '<b>' + esc(v.titulo) + '</b><small>' + esc(v.sub || '') + '</small></button>';
+    box.firstChild.onclick = function () {
+      var vd = document.createElement('video');
+      vd.controls = true; vd.setAttribute('playsinline', ''); vd.preload = 'auto'; vd.poster = v.capa; vd.src = v.arquivo;
+      box.innerHTML = ''; box.appendChild(vd);
+      var pr = vd.play(); if (pr && pr.catch) pr.catch(function () {});
+    };
+  }
+  var cfAberto = false;
+  function abreComoFoi(id) {
+    var e = EVENTOS[id], m = document.getElementById('comoFoi'); if (!e || !m) return;
+    document.getElementById('cfData').textContent = e.quando || '';
+    document.getElementById('cfTitulo').textContent = e.titulo;
+    document.getElementById('cfTexto').textContent = e.texto || '';
+    var vb = document.getElementById('cfVideo'); vb.innerHTML = '';
+    document.getElementById('cfCorpo').classList.toggle('sem-video', !e.video);
+    if (e.video) montaVideo(vb, e.video);
+    var ul = document.getElementById('cfFotos'); ul.innerHTML = '';
+    var lista = (e.fotos || []).map(function (f) { return { src: f.src, legenda: f.legenda + (e.credito ? ' · ' + e.credito : '') }; });
+    (e.fotos || []).forEach(function (f, i) {
+      var li = document.createElement('li');
+      li.innerHTML = '<button type="button" data-i="' + i + '" aria-label="Ampliar foto: ' + esc(f.legenda) + '"><img loading="lazy" decoding="async" src="' + esc(f.mini) + '" alt="' + esc(f.legenda) + '"></button>';
+      ul.appendChild(li);
+    });
+    ul.onclick = function (ev) { var b = ev.target.closest('button[data-i]'); if (b) abreLista(lista, +b.dataset.i); };
+    document.getElementById('cfCredito').textContent = e.credito || '';
+    m.hidden = false; cfAberto = true; document.body.style.overflow = 'hidden'; m.scrollTop = 0;
+    document.getElementById('cfFechar').focus();
+  }
+  function fechaComoFoi() {
+    var m = document.getElementById('comoFoi'); if (!m) return;
+    m.hidden = true; cfAberto = false; document.getElementById('cfVideo').innerHTML = ''; document.body.style.overflow = '';
+  }
+  (function () {
+    var m = document.getElementById('comoFoi'); if (!m) return;
+    document.getElementById('cfFechar').onclick = fechaComoFoi;
+    m.addEventListener('click', function (e) { if (e.target === m) fechaComoFoi(); });
+  })();
+
   /* --- projetos: contagem do evento em destaque e cartas que viram --- */
   var dst = document.getElementById('destaque');
   if (dst) {
@@ -368,6 +441,19 @@
       dst.querySelector('.dest-acoes').hidden = true;
       fotos.hidden = false;
       prog.querySelector('summary').textContent = 'O que rolou na programação';
+      var ev = EVENTOS.lancamento;
+      if (ev && ev.fotos.length) {
+        var fu = fotos.querySelector('ul'), vr = document.getElementById('destVer'), ps = [0, 10, ev.fotos.length - 1];
+        fu.innerHTML = ''; fotos.querySelector('p').textContent = 'Fotos e vídeo da abertura';
+        ps.forEach(function (i) {
+          var li = document.createElement('li'); li.className = 'tem';
+          li.innerHTML = '<button type="button" aria-label="Ver como foi o lançamento"><img loading="lazy" decoding="async" src="' + esc(ev.fotos[i].mini) + '" alt="' + esc(ev.fotos[i].legenda) + '"></button>';
+          li.firstChild.onclick = function () { abreComoFoi('lancamento'); };
+          fu.appendChild(li);
+        });
+        var nb = document.createElement('button'); nb.type = 'button'; nb.className = 'btn primario claro'; nb.id = 'destVer'; nb.textContent = 'Ver como foi';
+        nb.onclick = function () { abreComoFoi('lancamento'); }; vr.replaceWith(nb);
+      }
     }
     if (tag) tag.textContent = pos ? 'Documentário lançado em 15 de dezembro' : dd === 0 ? 'Estreia hoje, às 19h' : 'Documentário estreia dia 15';
     if (window.matchMedia('(min-width:701px)').matches) prog.open = true;
@@ -391,7 +477,7 @@
     { src:'img/memoria/secult-certificado.jpg', legenda:'Cerimônia da Secult-PI', epoca:'recente' }
   ];
   // Vídeos: { titulo:'Nome do vídeo', link:'https://...', capa:'img/memoria/capa.jpg' (opcional), sub:'Instagram' }
-  var VIDEOS = [];
+  var VIDEOS = [VIDEO_ABERTURA];
   // Documentos: { t:'Título', d:'Descrição', ano:'2017', cat:'rec'|'inst'|'cont', pdf:'docs/arquivo.pdf' (vazio = em breve) }
   var DOCS = [
     { t:'Utilidade Pública Municipal', d:'Lei nº 798/2017, de 3 de abril de 2017. Reconhece a associação como de utilidade pública no município.', ano:'2017', cat:'rec', pdf:'', img:'img/docs/lei-798', botao:'Ver documento' },
@@ -437,23 +523,23 @@
     document.getElementById('lbAnt').hidden = document.getElementById('lbProx').hidden = lista.length < 2;
     lb.hidden = false; document.body.style.overflow = 'hidden';
   }
-  function fechaLb() { lb.hidden = true; document.body.style.overflow = ''; }
+  function fechaLb() { lb.hidden = true; document.body.style.overflow = cfAberto ? 'hidden' : ''; }
   if (lb) {
     document.getElementById('lbFechar').onclick = fechaLb;
     document.getElementById('lbAnt').onclick = function () { abreLista(lbLista, lbPos - 1); };
     document.getElementById('lbProx').onclick = function () { abreLista(lbLista, lbPos + 1); };
     lb.addEventListener('click', function (e) { if (e.target === lb) fechaLb(); });
     document.addEventListener('keydown', function (e) {
-      if (lb.hidden) return;
+      if (lb.hidden) { if (cfAberto && e.key === 'Escape') fechaComoFoi(); return; }
       if (e.key === 'Escape') fechaLb(); else if (e.key === 'ArrowLeft') abreLista(lbLista, lbPos - 1); else if (e.key === 'ArrowRight') abreLista(lbLista, lbPos + 1);
     });
   }
 
   /* --- oficinas --- */
   var OFICINAS = [
-    { nome:'Produção Cultural', tema:'Elaboração de projetos culturais, captação de recursos e prestação de contas', quem:'Instrutor Allan Aquino', data:'2026-12-16T19:00:00-03:00', quando:'16 de dezembro, às 19h', img:'img/oficinas/producao', cor:'#F28B30' },
-    { nome:'Adereços e Cenografia', tema:'', quem:'Instrutor Suellyo Shayllon', data:'2026-12-18T14:00:00-03:00', quando:'18 de dezembro, às 14h', img:'img/oficinas/adercos', cor:'#0069A3' },
-    { nome:'Mídia e Comunicação', tema:'', quem:'Instrutora Anizia Carvalho', data:'2027-01-08T14:00:00-03:00', quando:'8 de janeiro, às 14h', img:'img/oficinas/midia', cor:'#2E7D4F' }
+    { id:'producao', nome:'Produção Cultural', tema:'Elaboração de projetos culturais, captação de recursos e prestação de contas', quem:'Instrutor Allan Aquino', data:'2026-12-16T19:00:00-03:00', quando:'16 de dezembro, às 19h', img:'img/oficinas/producao', cor:'#F28B30' },
+    { id:'adercos', nome:'Adereços e Cenografia', tema:'', quem:'Instrutor Suellyo Shayllon', data:'2026-12-18T14:00:00-03:00', quando:'18 de dezembro, às 14h', img:'img/oficinas/adercos', cor:'#0069A3' },
+    { id:'midia', nome:'Mídia e Comunicação', tema:'', quem:'Instrutora Anizia Carvalho', data:'2027-01-08T14:00:00-03:00', quando:'8 de janeiro, às 14h', img:'img/oficinas/midia', cor:'#2E7D4F' }
   ];
   var ofUl = document.getElementById('oficinas');
   if (ofUl) {
@@ -475,10 +561,11 @@
         '<h4>' + esc(o.nome) + '</h4>' + (o.tema ? '<p class="of-tema">' + esc(o.tema) + '</p>' : '') +
         '<p class="of-info">' + esc(o.quando) + '<br>' + esc(o.quem) + '</p>' +
         (t > agora ? '<a class="btn primario" target="_blank" rel="noopener" href="https://wa.me/5586995606327?text=' + encodeURIComponent('Quero participar da oficina ' + o.nome + '! Vim pelo site da ASQUAJUF.') + '">Quero participar</a>' : '') +
+        (EVENTOS[o.id] ? '<button type="button" class="btn verfoi" data-ev="' + o.id + '">Ver como foi</button>' : '') +
         '</div></article>';
       ofUl.appendChild(li);
     });
-    ofUl.addEventListener('click', function (e) { var b = e.target.closest('button.of-img'); if (b) abreLista(cartazes, +b.dataset.i); });
+    ofUl.addEventListener('click', function (e) { var v = e.target.closest('button.verfoi'); if (v) { abreComoFoi(v.dataset.ev); return; } var b = e.target.closest('button.of-img'); if (b) abreLista(cartazes, +b.dataset.i); });
   }
 
   /* --- memória: galeria com filtro e foto ampliada --- */
@@ -519,7 +606,8 @@
     var PLAY = '<span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span>';
     vv.forEach(function (v) {
       var li = document.createElement('li');
-      if (v.link) li.innerHTML = '<a class="video" target="_blank" rel="noopener" href="' + esc(v.link) + '"' + (v.capa ? ' style="background-image:linear-gradient(transparent 40%,rgba(6,34,59,.8)),url(' + esc(v.capa) + ')"' : '') + '>' + PLAY + '<b>' + esc(v.titulo) + '</b><small>' + esc(v.sub || 'Assistir') + '</small></a>';
+      if (v.arquivo) { li.className = 'video-arq'; var bx = document.createElement('div'); bx.className = 'vid-box'; montaVideo(bx, v); li.appendChild(bx); }
+      else if (v.link) li.innerHTML = '<a class="video" target="_blank" rel="noopener" href="' + esc(v.link) + '"' + (v.capa ? ' style="background-image:linear-gradient(transparent 40%,rgba(6,34,59,.8)),url(' + esc(v.capa) + ')"' : '') + '>' + PLAY + '<b>' + esc(v.titulo) + '</b><small>' + esc(v.sub || 'Assistir') + '</small></a>';
       else li.innerHTML = '<div class="video vaga">' + PLAY + '<b>Vídeo em breve</b></div>';
       vd.appendChild(li);
     });
