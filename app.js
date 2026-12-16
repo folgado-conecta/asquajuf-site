@@ -116,7 +116,7 @@
     { ano: '2025', quando: 'Secult-PI · via edital', titulo: 'Ponto de Cultura do Piauí', cor: '#F2B632',
       texto: 'Reconhecida também como Ponto de Cultura pela Secretaria de Estado da Cultura do Piauí, por meio de edital.' },
     { ano: '2026', quando: '15 de dezembro', titulo: 'Lançamento da Estação Criativa', cor: '#2E7D4F', claro: true,
-      texto: 'Arte, Formação e Diálogo Comunitário, no Espaço Cultura Christino Castro.' },
+      texto: 'Arte, Formação e Diálogo Comunitário, no Espaço Cultural Christino Castro.' },
     { vazio: true, titulo: 'Espaço aberto', texto: 'Aqui entram as próximas conquistas da associação.' }
   ];
 
@@ -374,7 +374,7 @@
   ].map(function (f) { return { src: 'img/estacao/abertura/' + f[0] + '.jpg', mini: 'img/estacao/abertura/' + f[0] + '-mini.jpg', legenda: f[1] }; });
   var EVENTOS = {
     lancamento: {
-      titulo: 'Lançamento da Estação Criativa', quando: '15 de dezembro de 2026 · Espaço Cultura Christino Castro',
+      titulo: 'Lançamento da Estação Criativa', quando: '15 de dezembro de 2026 · Espaço Cultural Christino Castro',
       texto: 'A abertura da Estação Criativa teve atrações artísticas, o lançamento do documentário “Memórias do São João” e do site da ASQUAJUF, e a apresentação do projeto.',
       video: VIDEO_ABERTURA, fotos: FOTOS_ABERTURA, credito: CRED_FOTOS
     }
