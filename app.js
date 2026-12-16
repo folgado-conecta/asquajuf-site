@@ -80,10 +80,34 @@
 
   /* ---------- anos e contagem regressiva ---------- */
   document.getElementById('anos').textContent = new Date().getFullYear() - 2009;
+  /* Agenda única: o cartão da abertura, o destaque e o card do projeto leem desta lista */
+  var OFICINAS = [
+    { id:'producao', nome:'Produção Cultural', tema:'Elaboração de projetos culturais, captação de recursos e prestação de contas', quem:'Instrutor Allan Aquino', data:'2026-12-16T19:00:00-03:00', quando:'16 de dezembro, às 19h', img:'img/oficinas/producao', cor:'#F28B30' },
+    { id:'adercos', nome:'Adereços e Cenografia', tema:'', quem:'Instrutor Suellyo Shayllon', data:'2026-12-18T14:00:00-03:00', quando:'18 de dezembro, às 14h', img:'img/oficinas/adercos', cor:'#0069A3' },
+    { id:'midia', nome:'Mídia e Comunicação', tema:'', quem:'Instrutora Anizia Carvalho', data:'2027-01-08T14:00:00-03:00', quando:'8 de janeiro, às 14h', img:'img/oficinas/midia', cor:'#2E7D4F' }
+  ];
+  var AGENDA = [{ id: 'lancamento', rotulo: 'Lançamento', nome: 'Estação Criativa', data: '2026-12-15T19:00:00-03:00', quando: '15 de dezembro, às 19h' }]
+    .concat(OFICINAS.map(function (o) { return { id: o.id, rotulo: 'Oficina', nome: o.nome, data: o.data, quando: o.quando }; }));
+  var MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  // Abertura: mostra o evento de hoje; se não tem, o próximo que vem. Se não tem nenhum, esconde.
   var ev = document.getElementById('evento'), falta = document.getElementById('falta');
-  var dias = diaBR(new Date(ev.dataset.data).getTime()) - diaBR(Date.now());
-  if (dias < 0) ev.style.display = 'none';
-  else falta.textContent = dias === 0 ? 'É hoje!' : dias === 1 ? 'Falta 1 dia' : 'Faltam ' + dias + ' dias';
+  (function () {
+    var hoje = diaBR(Date.now()), agoraMs = Date.now(), hojeEv = null, prox = null;
+    AGENDA.forEach(function (x) {
+      var d = diaBR(new Date(x.data).getTime()) - hoje;
+      if (d === 0 && !hojeEv) hojeEv = x;
+      if (d > 0 && !prox) prox = x;
+    });
+    var x = hojeEv || prox;
+    if (!x) { ev.style.display = 'none'; return; }
+    var t = new Date(x.data).getTime(), d = diaBR(t) - hoje, hora = (x.quando.split('às ')[1] || '').trim();
+    ev.dataset.data = x.data;
+    ev.querySelector('.evento-data').innerHTML = '<b>' + parseInt(x.data.slice(8, 10), 10) + '</b>' + MESES[parseInt(x.data.slice(5, 7), 10) - 1];
+    ev.querySelector('small').textContent = d === 0 ? 'Hoje · ' + x.rotulo : x.rotulo;
+    ev.querySelector('strong').textContent = x.nome;
+    ev.querySelector('em').textContent = 'Espaço Cultural Christino Castro · ' + hora;
+    falta.textContent = d === 0 ? (agoraMs < t ? 'É hoje, às ' + hora + '!' : 'Está rolando agora!') : d === 1 ? 'É amanhã' : 'Faltam ' + d + ' dias';
+  })();
 
   /* ---------- menu no celular ---------- */
   var btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
@@ -540,11 +564,6 @@
   }
 
   /* --- oficinas --- */
-  var OFICINAS = [
-    { id:'producao', nome:'Produção Cultural', tema:'Elaboração de projetos culturais, captação de recursos e prestação de contas', quem:'Instrutor Allan Aquino', data:'2026-12-16T19:00:00-03:00', quando:'16 de dezembro, às 19h', img:'img/oficinas/producao', cor:'#F28B30' },
-    { id:'adercos', nome:'Adereços e Cenografia', tema:'', quem:'Instrutor Suellyo Shayllon', data:'2026-12-18T14:00:00-03:00', quando:'18 de dezembro, às 14h', img:'img/oficinas/adercos', cor:'#0069A3' },
-    { id:'midia', nome:'Mídia e Comunicação', tema:'', quem:'Instrutora Anizia Carvalho', data:'2027-01-08T14:00:00-03:00', quando:'8 de janeiro, às 14h', img:'img/oficinas/midia', cor:'#2E7D4F' }
-  ];
   var ofUl = document.getElementById('oficinas');
   if (ofUl) {
     var agora = Date.now(), proxima = -1;
@@ -573,8 +592,7 @@
   }
 
   /* --- projeto Estação Criativa: cada encontro vira um card; os que aconteceram abrem "Ver como foi" --- */
-  var EC_ENCONTROS = [{ id: 'lancamento', titulo: 'Lançamento da Estação Criativa', data: '2026-12-15T19:00:00-03:00', quando: '15 de dezembro, às 19h' }]
-    .concat(OFICINAS.map(function (o) { return { id: o.id, titulo: 'Oficina de ' + o.nome, data: o.data, quando: o.quando, cor: o.cor }; }));
+  var EC_ENCONTROS = AGENDA.map(function (x) { return { id: x.id, titulo: x.id === 'lancamento' ? 'Lançamento da Estação Criativa' : 'Oficina de ' + x.nome, data: x.data, quando: x.quando }; });
   function ecAcabou() { var u = EC_ENCONTROS[EC_ENCONTROS.length - 1]; return diaBR(new Date(u.data).getTime()) < diaBR(Date.now()); }
   function fechaProjeto() { var m = document.getElementById('projModal'); if (!m) return; m.hidden = true; pjAberto = false; travaRolagem(); }
   (function () {
