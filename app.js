@@ -396,11 +396,17 @@
     ['16-camiseta', 'Camiseta da Estação Criativa'],
     ['17-todos', 'Foto de todos']
   ].map(function (f) { return { src: 'img/estacao/abertura/' + f[0] + '.jpg', mini: 'img/estacao/abertura/' + f[0] + '-mini.jpg', legenda: f[1] }; });
+  var VIDEO_ADERCOS = { titulo: 'Oficina de Adereços e Cenografia', sub: '18 de dezembro · 28s', arquivo: 'video/oficina-adercos.mp4', capa: 'img/estacao/adercos/capa-video.jpg' };
   var EVENTOS = {
     lancamento: {
       titulo: 'Lançamento da Estação Criativa', quando: '15 de dezembro de 2026 · Espaço Cultural Christino Castro',
       texto: 'A abertura da Estação Criativa teve atrações artísticas, o lançamento do documentário “Memórias do São João” e do site da ASQUAJUF, e a apresentação do projeto.',
       video: VIDEO_ABERTURA, fotos: FOTOS_ABERTURA, credito: CRED_FOTOS
+    },
+    adercos: {
+      titulo: 'Oficina de Adereços e Cenografia', quando: '18 de dezembro de 2026 · Espaço Cultural Christino Castro',
+      texto: 'A turma colocou a mão na massa com o instrutor Suellyo Shayllon, criando adereços e cenografia.',
+      video: VIDEO_ADERCOS, fotos: []
     }
   };
   var PLAY_SVG = '<span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span>';
@@ -505,7 +511,7 @@
     { src:'img/memoria/secult-certificado.jpg', legenda:'Cerimônia da Secult-PI', epoca:'recente' }
   ];
   // Vídeos: { titulo:'Nome do vídeo', link:'https://...', capa:'img/memoria/capa.jpg' (opcional), sub:'Instagram' }
-  var VIDEOS = [VIDEO_ABERTURA];
+  var VIDEOS = [VIDEO_ABERTURA, VIDEO_ADERCOS];
   // Documentos: { t:'Título', d:'Descrição', ano:'2017', cat:'rec'|'inst'|'cont', pdf:'docs/arquivo.pdf' (vazio = em breve) }
   var DOCS = [
     { t:'Utilidade Pública Municipal', d:'Lei nº 798/2017, de 3 de abril de 2017. Reconhece a associação como de utilidade pública no município.', ano:'2017', cat:'rec', pdf:'', img:'img/docs/lei-798', botao:'Ver documento' },
