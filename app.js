@@ -89,6 +89,27 @@
   var AGENDA = [{ id: 'lancamento', rotulo: 'Lançamento', nome: 'Estação Criativa', data: '2026-12-15T19:00:00-03:00', quando: '15 de dezembro, às 19h' }]
     .concat(OFICINAS.map(function (o) { return { id: o.id, rotulo: 'Oficina', nome: o.nome, data: o.data, quando: o.quando }; }));
   var MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  /* Datas comemorativas: aparecem sozinhas só no dia (calendário de Brasília). Pra incluir outra, é só somar uma linha.
+     m = mês, d = dia, t = texto ({anos} vira os anos desde 2009). Pra um período, use ate = [mês, dia]. */
+  var DATAS = [
+    { m: 12, d: 25, t: 'Feliz Natal! Que a paz e a alegria cheguem na sua casa. Um abraço da ASQUAJUF.' },
+    { m: 12, d: 31, t: 'Que o ano novo venha cheio de dança, memória e festa. Feliz Ano Novo!' },
+    { m: 1, d: 1, t: 'Feliz Ano Novo! Vamos juntos dançando e fazendo cultura.' },
+    { m: 1, d: 6, t: 'Hoje é Dia de Reis. Viva a Folia de Reis e a cultura popular que a gente guarda.' },
+    { m: 4, d: 30, t: 'Hoje a ASQUAJUF faz {anos} anos! Obrigado a todo mundo que dança com a gente.' },
+    { m: 6, d: 13, t: 'Dia de Santo Antônio. O mês junino está no ar!' },
+    { m: 6, d: 24, t: 'Viva São João! Hoje o arraiá é nosso.' },
+    { m: 6, d: 29, t: 'Dia de São Pedro. Fecha o mês junino com festa!' },
+    { m: 8, d: 22, t: 'Hoje é Dia do Folclore. Cultura popular a gente vive, guarda e passa pra frente.' },
+    { m: 10, d: 19, t: 'Hoje é Dia do Piauí! Orgulho de dançar aqui.' }
+  ];
+  (function () {
+    var el = document.getElementById('dataEsp'); if (!el) return;
+    var br = new Date(Date.now() - 3 * 3600000), m = br.getUTCMonth() + 1, d = br.getUTCDate(), ano = br.getUTCFullYear();
+    var x = DATAS.filter(function (z) { return z.m === m && z.d === d; })[0];
+    if (!x) return;
+    el.textContent = x.t.replace('{anos}', ano - 2009); el.hidden = false;
+  })();
   // Abertura: mostra o evento de hoje; se não tem, o próximo que vem. Se não tem nenhum, esconde.
   var ev = document.getElementById('evento'), falta = document.getElementById('falta');
   (function () {

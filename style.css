@@ -641,3 +641,6 @@ button.btn{font-family:var(--titulo);cursor:pointer}
 .pj-quando{font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--terracota)}
 .pj-st{font-family:var(--serifa);font-style:italic;font-size:1.05rem}
 .pj-vazio{font-size:.9rem;opacity:.7}
+
+.data-esp{max-width:min(94vw,560px);background:var(--amarelo);color:var(--noite);border-radius:18px;padding:12px 18px;font-weight:700;font-size:.98rem;line-height:1.35;text-align:center;box-shadow:0 8px 22px rgba(6,56,79,.16)}
+.data-esp[hidden]{display:none}
