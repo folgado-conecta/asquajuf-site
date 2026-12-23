@@ -644,3 +644,15 @@ button.btn{font-family:var(--titulo);cursor:pointer}
 
 .data-esp{max-width:min(94vw,560px);background:var(--amarelo);color:var(--noite);border-radius:18px;padding:12px 18px;font-weight:700;font-size:.98rem;line-height:1.35;text-align:center;box-shadow:0 8px 22px rgba(6,56,79,.16)}
 .data-esp[hidden]{display:none}
+
+.cf-texto{white-space:pre-line}
+.vid-box.larga,.cf-video.larga{aspect-ratio:16/9;max-width:none;max-height:none}
+.cf-corpo.video-largo{grid-template-columns:1fr}
+.cf-video.larga{position:relative;top:auto}
+.video-larga{grid-column:1/-1}
+.cf-corpo.video-largo .cf-fotos:empty,.cf-corpo.video-largo .cf-credito:empty{display:none}
+.videos li.video-larga{max-width:760px;grid-column:1/-1}
+
+.cf-mais{border:0;background:none;color:var(--azul);font:800 1rem var(--titulo);text-decoration:underline;cursor:pointer;padding:6px 0;margin:-8px 0 16px}
+.cf-mais[hidden]{display:none}
+.cf-video .vid-play b,.cf-video .vid-play small{display:none}

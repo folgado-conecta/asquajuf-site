@@ -303,9 +303,8 @@
         </button>
       </li>
       <li class="reveal">
-        <button type="button" class="carta" style="--c:#F28B30;--tx:#06223b" aria-pressed="false">
-          <span class="face frente"><small>Projeto</small><b>Memórias do São João</b><span class="carta-tag" id="docTag"></span><i aria-hidden="true">↻</i></span>
-          <span class="face verso"><small>Memórias do São João</small><em>Espaço aberto</em><span>Aqui entra a história do projeto, quando acontece e quem participa.</span></span>
+        <button type="button" class="carta abre" id="cartaMem" style="--c:#F28B30;--tx:#06223b" aria-haspopup="dialog">
+          <span class="face frente"><small>Projeto</small><b>Memórias do São João</b><span class="carta-tag" id="docTag"></span><i aria-hidden="true">→</i></span>
         </button>
       </li>
       <li class="reveal">
@@ -583,6 +582,7 @@
     <p class="cf-data" id="cfData"></p>
     <h3 id="cfTitulo"></h3>
     <p class="cf-texto" id="cfTexto"></p>
+    <button type="button" class="cf-mais" id="cfMais" aria-expanded="false" hidden>Ler mais</button>
     <div class="cf-corpo" id="cfCorpo">
       <div class="cf-video" id="cfVideo"></div>
       <div>

@@ -417,12 +417,19 @@
     ['16-camiseta', 'Camiseta da Estação Criativa'],
     ['17-todos', 'Foto de todos']
   ].map(function (f) { return { src: 'img/estacao/abertura/' + f[0] + '.jpg', mini: 'img/estacao/abertura/' + f[0] + '-mini.jpg', legenda: f[1] }; });
+  var VIDEO_MEMORIAS = { titulo: 'Memórias do São João · Episódio 01', sub: 'Documentário · 1min44', arquivo: 'video/memorias-sao-joao-ep01.mp4', capa: 'img/memoria/capa-ep01.jpg', larga: true };
   var VIDEO_ADERCOS = { titulo: 'Oficina de Adereços e Cenografia', sub: '18 de dezembro · 28s', arquivo: 'video/oficina-adercos.mp4', capa: 'img/estacao/adercos/capa-video.jpg' };
   var EVENTOS = {
     lancamento: {
       titulo: 'Lançamento da Estação Criativa', quando: '15 de dezembro de 2026 · Espaço Cultural Christino Castro',
       texto: 'A abertura da Estação Criativa teve atrações artísticas, o lançamento do documentário “Memórias do São João” e do site da ASQUAJUF, e a apresentação do projeto.',
       video: VIDEO_ABERTURA, fotos: FOTOS_ABERTURA, credito: CRED_FOTOS
+    },
+    memorias: {
+      titulo: 'Memórias do São João · Episódio 01', quando: 'Documentário · Floriano, Piauí',
+      texto: 'Toda grande história merece ser contada, registrada e preservada!\n\nEstá no ar o primeiro episódio do documentário Memórias do São João, um projeto que nasce do desejo de resgatar, valorizar e eternizar as histórias, os personagens e as experiências que construíram a grandiosidade da cultura junina de Floriano.\n\nSão lembranças, trajetórias, encontros e emoções que fazem parte da identidade cultural do nosso povo. E este é apenas o começo!\n\nNosso agradecimento especial ao vereador Marcony Alisson, em nome da secretária Elineuza Ramos, a todos que fazem parte da pasta da cultura, à Prefeitura Municipal de Floriano e a todos os profissionais envolvidos direta e indiretamente nesse projeto. Agradecemos por acreditarem, contribuírem e apoiarem para que esse projeto começasse a sair do papel e se transformasse em realidade.',
+      resumo: 'Toda grande história merece ser contada, registrada e preservada!\n\nEstá no ar o primeiro episódio do documentário Memórias do São João.',
+      video: VIDEO_MEMORIAS, fotos: []
     },
     adercos: {
       titulo: 'Oficina de Adereços e Cenografia', quando: '18 de dezembro de 2026 · Espaço Cultural Christino Castro',
@@ -433,7 +440,8 @@
   var PLAY_SVG = '<span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span>';
   // O vídeo só é baixado quando a pessoa toca no play. Antes disso só a capa (uns 60 KB) aparece.
   function montaVideo(box, v) {
-    box.innerHTML = '<button type="button" class="vid-play" aria-label="Assistir: ' + esc(v.titulo) + '"><img loading="lazy" decoding="async" width="540" height="960" src="' + esc(v.capa) + '" alt="">' + PLAY_SVG + '<b>' + esc(v.titulo) + '</b><small>' + esc(v.sub || '') + '</small></button>';
+    box.classList.toggle('larga', !!v.larga);
+    box.innerHTML = '<button type="button" class="vid-play" aria-label="Assistir: ' + esc(v.titulo) + '"><img loading="lazy" decoding="async" width="' + (v.larga ? 960 : 540) + '" height="' + (v.larga ? 528 : 960) + '" src="' + esc(v.capa) + '" alt="">' + PLAY_SVG + '<b>' + esc(v.titulo) + '</b><small>' + esc(v.sub || '') + '</small></button>';
     box.firstChild.onclick = function () {
       var vd = document.createElement('video');
       vd.controls = true; vd.setAttribute('playsinline', ''); vd.preload = 'auto'; vd.poster = v.capa; vd.src = v.arquivo;
@@ -442,13 +450,18 @@
     };
   }
   var cfAberto = false, pjAberto = false;
+  (function () { var b = document.getElementById('cartaMem'); if (b) b.onclick = function () { abreComoFoi('memorias'); }; })();
   function travaRolagem() { var lbx = document.getElementById('lightbox'); document.body.style.overflow = (cfAberto || pjAberto || (lbx && !lbx.hidden)) ? 'hidden' : ''; }
   function abreComoFoi(id) {
     var e = EVENTOS[id], m = document.getElementById('comoFoi'); if (!e || !m) return;
     document.getElementById('cfData').textContent = e.quando || '';
     document.getElementById('cfTitulo').textContent = e.titulo;
-    document.getElementById('cfTexto').textContent = e.texto || '';
-    var vb = document.getElementById('cfVideo'); vb.innerHTML = '';
+    var tx = document.getElementById('cfTexto'), mais = document.getElementById('cfMais');
+    tx.textContent = e.resumo || e.texto || '';
+    mais.hidden = !e.resumo; mais.textContent = 'Ler mais'; mais.setAttribute('aria-expanded', 'false');
+    mais.onclick = function () { var abre = mais.getAttribute('aria-expanded') !== 'true'; tx.textContent = abre ? e.texto : e.resumo; mais.textContent = abre ? 'Ler menos' : 'Ler mais'; mais.setAttribute('aria-expanded', abre ? 'true' : 'false'); };
+    var vb = document.getElementById('cfVideo'); vb.innerHTML = ''; vb.classList.toggle('larga', !!(e.video && e.video.larga));
+    document.getElementById('cfCorpo').classList.toggle('video-largo', !!(e.video && e.video.larga));
     document.getElementById('cfCorpo').classList.toggle('sem-video', !e.video);
     if (e.video) montaVideo(vb, e.video);
     var ul = document.getElementById('cfFotos'); ul.innerHTML = '';
@@ -532,7 +545,7 @@
     { src:'img/memoria/secult-certificado.jpg', legenda:'Cerimônia da Secult-PI', epoca:'recente' }
   ];
   // Vídeos: { titulo:'Nome do vídeo', link:'https://...', capa:'img/memoria/capa.jpg' (opcional), sub:'Instagram' }
-  var VIDEOS = [VIDEO_ABERTURA, VIDEO_ADERCOS];
+  var VIDEOS = [VIDEO_MEMORIAS, VIDEO_ABERTURA, VIDEO_ADERCOS];
   // Documentos: { t:'Título', d:'Descrição', ano:'2017', cat:'rec'|'inst'|'cont', pdf:'docs/arquivo.pdf' (vazio = em breve) }
   var DOCS = [
     { t:'Utilidade Pública Municipal', d:'Lei nº 798/2017, de 3 de abril de 2017. Reconhece a associação como de utilidade pública no município.', ano:'2017', cat:'rec', pdf:'', img:'img/docs/lei-798', botao:'Ver documento' },
@@ -686,7 +699,7 @@
     var PLAY = '<span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span>';
     vv.forEach(function (v) {
       var li = document.createElement('li');
-      if (v.arquivo) { li.className = 'video-arq'; var bx = document.createElement('div'); bx.className = 'vid-box'; montaVideo(bx, v); li.appendChild(bx); }
+      if (v.arquivo) { li.className = 'video-arq' + (v.larga ? ' video-larga' : ''); var bx = document.createElement('div'); bx.className = 'vid-box'; montaVideo(bx, v); li.appendChild(bx); }
       else if (v.link) li.innerHTML = '<a class="video" target="_blank" rel="noopener" href="' + esc(v.link) + '"' + (v.capa ? ' style="background-image:linear-gradient(transparent 40%,rgba(6,34,59,.8)),url(' + esc(v.capa) + ')"' : '') + '>' + PLAY + '<b>' + esc(v.titulo) + '</b><small>' + esc(v.sub || 'Assistir') + '</small></a>';
       else li.innerHTML = '<div class="video vaga">' + PLAY + '<b>Vídeo em breve</b></div>';
       vd.appendChild(li);
